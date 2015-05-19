@@ -29,6 +29,9 @@
         ```
         * `> mongod --config E:\mongodb\mongodb.conf`
 
+サーバプロセスを停止する。  
+[Ctrl] + [C]
+
 クライアントシェルを起動する。
 ```
 > mongo
