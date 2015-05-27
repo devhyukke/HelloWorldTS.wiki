@@ -1,4 +1,4 @@
-# MongoDB
+# MongoDB メモ
 ## コマンド
 ### プログラム
 
@@ -111,3 +111,8 @@ RDBMSのレコードに相当する。
 ```
 > db.things.remove( {"name":"T-row"} );
 ```
+
+## 参考
+* [[MongoDB（公式サイト）|https://www.mongodb.org/]]
+* [[はじめてのMongoDB|http://qiita.com/ANTON072/items/e0534daa4b2fb0f553eb]]
+* [[MongoDB コマンドメモとか書き|http://qiita.com/svjunic/items/285e9cf20169d70aa1fa]]
