@@ -2,6 +2,7 @@
 ## 学習内容
 
 * [[MongoDB|MongoDB]]
+* [[Selenium|Selenium]]
 
 ## 参考
 
