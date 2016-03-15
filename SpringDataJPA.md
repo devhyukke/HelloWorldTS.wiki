@@ -254,6 +254,79 @@ public class SampleSpecs {
 
 ```
 
+### Other Components
+
+#### Auditing
+
+共通で必要になることがある作成者や更新者は、`AuditorAware`を実装することで横断的に挿入することができる。  
+Spring Security を介してログインユーザを取得することも可能。  
+
+```java
+	@Bean(name = "auditorAware")
+	AuditorAware<String> auditorAwareImpl() {
+		return new AuditorAware<String>() {
+			@Override
+			public String getCurrentAuditor() {
+				Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+				if (authentication == null || !authentication.isAuthenticated()) {
+					return null;
+				}
+				return authentication.getName();
+			}			
+		};
+	}
+```
+
+また、同様に作成日や更新日は、`DateTimeProvider`を実装することで横断的に挿入することができる。  
+
+```java
+	@Bean(name = "dateTimeProvider")
+	DateTimeProvider dateTimeProvider() {
+		return new DateTimeProvider() {
+			@Override
+			public Calendar getNow() {
+				return Calendar.getInstance(Locale.JAPAN).getTime();
+			}
+		};
+	}
+```
+
+`@EnableJpaAuditing`で JPA を有効にする際に指定する。  
+
+```java
+@Configuration
+@EnableJpaAuditing(auditorAwareRef = "auditorAware", dateTimeProviderRef = "dateTimeProvider")
+public class AppConfig {
+
+```
+
+`@CreatedDate`および`@LastModifiedDate`が指定されていれば、JPA によって`dateTimeProvider`の戻り値が設定される。  
+また、`@CreatedBy`および`@LastModifiedBy`が指定されていれば、`auditorAware`の戻り値が設定される。  
+
+```java
+@MappedSuperclass
+public abstract class AbstractEntity {
+
+	@CreatedDate
+	@Column(updatable = false)
+	@DateTimeFormat(pattern = "yyyy/MM/dd HH:mm:ss")
+	private DateTime createDate;
+
+	@CreatedBy
+	@Column(updatable = false)
+	private String createUsername;
+
+	@LastModifiedDate
+	@DateTimeFormat(pattern = "yyyy/MM/dd HH:mm:ss")
+	private DateTime updateDate;
+
+	@LastModifiedBy
+	private String updateUsername;
+
+	@Version
+	private Integer version;
+```
+
 ## Reference
 
 * [Spring Data JPA - Reference Documentation](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
