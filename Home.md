@@ -6,7 +6,7 @@
 
 自身のナレッジをまとめています。
 
-## Features
+## Usage
 
 ### My Template for README and Wiki
 
@@ -24,7 +24,6 @@ GitHub の README や Wiki のオリジナルのテンプレートは以下の�
 ## Features
 
 ここには取り扱う機能や主要な内容などを記述する。  
-内容によっては、さらに段落分けする。  
 
 ## Requirement
 
