@@ -2,7 +2,7 @@
 
 ## Features
 
-### Unix and Linux
+### Linux
 
 #### cd - ディレクトリを移動
 
@@ -29,6 +29,18 @@ $ ls
     * `ls -a` ドットファイル（ファイル名の先頭にピリオドがあるファイル）を含んだすべてのファイルを表示
     * `ls -l` 詳細も併せて表示
         * `ll` エイリアスで指定可能、`ls -l`と同等
+
+#### echo - 与えられた文字列を表示
+
+```
+$ echo "Sample"
+```
+
+* オプション
+    * `echo -e "Name\t: hoge"` エスケープ・コードを使用可能
+        * `\n` 改行 LF
+        * `\r` 改行 CR
+        * `\t` 水平タブ
 
 #### mkdir - ディレクトリを作成
 
@@ -111,3 +123,19 @@ $ ssh 1.0.0.999
     * `ssh -l sample 1.0.0.999` ログインするユーザ名を指定
         * `ssh sample@1.0.0.999` ホスト名に指定可能
     * `ssh -i ~/.ssh/id_rsa 1.0.0.999` 秘密鍵ファイルを指定
+
+#### yum - パッケージを取得してコマンドを実行
+
+```
+$ yum install sample.rpm
+```
+
+* オプション
+    * `yum -y install` 問い合わせに対してすべて「y」で実行
+* コマンド
+    * `yum install sample.rpm` パッケージをインストール
+        * バージョンが同じものをインストールするとエラー
+    * `yum update sample.rpm` パッケージをアップデート
+    * `yum remove sample.rpm` パッケージをアンインストール
+    * `yum reinstall sample.rpm` パッケージを再インストール
+    * `yum info sample.rpm` パッケージの情報を表示
