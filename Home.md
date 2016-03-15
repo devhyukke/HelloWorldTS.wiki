@@ -41,6 +41,8 @@ GitHub の README や Wiki のオリジナルのテンプレートは以下の�
 
 ## Reference
 
+* [git-flow chartsheet](http://danielkummer.github.io/git-flow-cheatsheet/index.ja_JP.html)
+* [GitHub「完璧なプルリクの書き方を教えるぜ」](http://qiita.com/umanoda/items/93aec41213f8e3ce14c8)
 * [はてなで使えるMarkdown記法まとめ - 開発メモ](http://seeku.hateblo.jp/entry/2013/05/24/080851)
 * [わかりやすい README 駆動開発](http://qiita.com/b4b4r07/items/c80d53db9a0fd59086ec)
 * [わかりやすいREADME.mdを書く](http://deeeet.com/writing/2014/07/31/readme/)
