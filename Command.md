@@ -1,6 +1,6 @@
 # コマンド
 
-## Features
+## Usage
 
 ### Linux
 
