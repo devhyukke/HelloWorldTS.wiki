@@ -159,7 +159,6 @@ public class SampleService {
 
 登録または更新する際は、`#save(T)`または`#saveAndFlush(T)`を実行する。  
 `#save(T)`は、永続化する操作を`EntityManager`に蓄積するだけ、`#saveAndFlush(T)`は同様に蓄積した後、永続層（Database）に反映するまで行う処理になっている。  
-一意成約違反があった場合は、Spring によって`DataIntegrityViolationException`がスローされる。  
 
 ```java
 	public Sample register(Sample entity) {
@@ -360,6 +359,19 @@ public abstract class AbstractEntity {
 	@Version
 	private Integer version;
 ```
+
+### Others
+
+#### Exceptions
+
+スローされるクラスとスローしてくる箇所の種別、その意味は以下の通り。  
+
+|クラス|種別|意味|
+|---|---|---|
+|`DataIntegrityViolationException`|Spring Dao|一意成約違反|
+|`EmptyResultDataAccessException`|Spring Dao|レコードなし|
+|`IncorrectResultSizeDataAccessException`|Spring Dao|複数レコードあり|
+|`ObjectOptimisticLockingFailureException`|Spring ORM|排他制御エラー|
 
 ## Reference
 
