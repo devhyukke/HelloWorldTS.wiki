@@ -254,6 +254,26 @@ public class SampleSpecs {
 
 ```
 
+#### Find by Entity Manager
+
+`EntityManager#createNativeQuery(String)`を使用することで、直接 SQL を記載して実行することができる。  
+妥当性が検証されることによってエラーになり定義できないような SQL の文法があった場合に有効である。  
+データベースに対して文法が不正であったり、構文が不正になった場合は、実行時にエラーが発生する。  
+
+```java
+	@Autowired
+	private EntityManager entityManager;
+
+	public List<Sample> findAll(SearchCondition condition) {
+		return this.entityManager
+				.createNativeQuery("select s.* from SAMPLE_MASTER s where match (s.SAMPLE_NAME, s.SAMPLE_ADDRESS) against (:keyword in boolean mode)")
+				.setParameter("keyword", condition.getKeyword())
+				.getResultList();
+	}
+```
+
+`EntityManager#createQuery(String, T)`であれば、JPQL が指定可能。  
+
 ### Other Components
 
 #### Auditing
@@ -332,3 +352,5 @@ public abstract class AbstractEntity {
 * [Spring Data JPA - Reference Documentation](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
     * [Repository query keywords](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repository-query-keywords)
 * [Spring Data JPA でのクエリー実装方法のまとめ](http://qiita.com/tag1216/items/55742fdb442e5617f727)
+* [Spring Data JPA概要](https://gist.github.com/ryo-murai/3741340)
+* [Auditing in Spring Data JPA JavaConfig](http://blog.countableset.ch/2014/03/08/auditing-spring-data-jpa-java-config/)
