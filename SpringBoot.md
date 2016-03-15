@@ -1,12 +1,12 @@
 # Spring Boot
 
-## 概要
+## Description
 
 Spring の各種フレームワークを統合し、各種設定の簡略化と Tomcat を組み込みで動かせるようにしたフレームワーク。  
 
-## 使用方法
+## Usage
 
-### 依存関係の解決
+### Dependencies
 
 Gradle による依存関係の例は、以下の通り。  
 
@@ -32,7 +32,7 @@ project(':xxxx-web') {
 }
 ```
 
-### 実装
+### Development
 
 Spring Boot によるアプリケーションを起動するためのエントリーポイントとなるクラスを作成する。  
 
@@ -75,7 +75,7 @@ public class SampleController {
 
 `index.html`などのサンプルを配置する。  
 
-### 実行
+### Run
 
 ビルドして生成される Jar を起動する。  
 
@@ -86,8 +86,8 @@ public class SampleController {
 
 ブラウザで `http://localhost:8080`にアクセスする。  
 
-## 参考
+## Reference
 
 * [Spring Boot 使い方メモ](http://qiita.com/opengl-8080/items/05d9490d6f0544e2351a)
 * [Spring Boot Reference Guide](http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/)
-* [SpringBootとGradleでHelloWorld]{http://qiita.com/toruuetani/items/290d22a42c33c73831da}
+* [SpringBootとGradleでHelloWorld](http://qiita.com/toruuetani/items/290d22a42c33c73831da)
