@@ -98,7 +98,7 @@ public class AnotherSample {
 
 ```java
 @Repository
-public interface SampleRepository extends JpaRepository<Sample, Long> {
+public interface SampleRepository extends JpaRepository<Sample, Integer> {
 }
 ```
 
@@ -176,7 +176,49 @@ public class SampleService {
 		}
 ```
 
+#### Find By Method Signatures
+
+検索において、決められた命名規則に従ったメソッド名をリポジトリに定義すると、クエリーが自動生成される。  
+検索を表す文字列は`find...By`の他に、`read...By`、`query...By`、`count...By`、`get...By`などがある。  
+
+```java
+public interface SampleRepository extends JpaRepository<Sample, Integer> {
+
+	// ... where ANOTHER_SAMPLE_ID = ?
+	List<Sample> findByAnotherSampleId(Integer anotherSampleId);
+	// ... where ANOTHER_SAMPLE_ID = ? and SAMPLE_NAME = ?
+	List<Sample> findByAnotherSampleIdAndSampleName(Integer anotherSampleId, String sampleName);
+	// ... where ANOTHER_SAMPLE_ID = ? or SAMPLE_NAME = ?
+	List<Sample> findByAnotherSampleIdOrSampleName(Integer anotherSampleId, String sampleName);
+
+	// ... where SAMPLE_NAME = ? order by SAMPLE_ID desc
+	List<Sample> findBySampleNameOrderBySampleIdDesc(String sampleName);
+	// ... where SAMPLE_NAME is not null limit 10
+	Sample findTop10BySampleNameIsNotNull();
+
+	// select distinct * ... where SAMPLE_FLAG = false
+	List<Sample> findDistinctBySampleFlagFalse(String sampleName);
+	// select count(*) ... where SAMPLE_NAME = ?
+	Long countBySampleName(String sampleName);
+```
+
+#### Query Annotation
+
+`@Query`を付与したメソッドを定義することで、 JPQL やネイティブクエリを指定することができる。  
+コンパイル時に SQL の妥当性が検証されるため、不正な文であればエラーになる。  
+
+```java
+public interface SampleRepository extends JpaRepository<Sample, Integer> {
+
+	@Query("select s from sample s where s.anotherSampleId = :anotherSampleId")
+	List<Sample> findByAnotherSampleId(@Param("anotherSampleId") Integer anotherSampleId);
+
+	@Query("select s from SAMPLE_MASTER s where s.SAMPLE_NAME = :SAMPLE_NAME")
+	List<Sample> findBySampleName(@Param("sampleName") String sampleName);
+```
+
 ## Reference
 
 * [Spring Data JPA - Reference Documentation](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/)
+    * [Repository query keywords](http://docs.spring.io/spring-data/jpa/docs/current/reference/html/#repository-query-keywords)
 * [Spring Data JPA でのクエリー実装方法のまとめ](http://qiita.com/tag1216/items/55742fdb442e5617f727)
