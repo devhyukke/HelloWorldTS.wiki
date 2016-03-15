@@ -176,7 +176,7 @@ public class SampleService {
 		}
 ```
 
-#### Find By Method Signatures
+#### Find by Method Signatures
 
 検索において、決められた命名規則に従ったメソッド名をリポジトリに定義すると、クエリーが自動生成される。  
 検索を表す文字列は`find...By`の他に、`read...By`、`query...By`、`count...By`、`get...By`などがある。  
@@ -202,7 +202,7 @@ public interface SampleRepository extends JpaRepository<Sample, Integer> {
 	Long countBySampleName(String sampleName);
 ```
 
-#### Query Annotation
+#### Find by Query Annotation
 
 `@Query`を付与したメソッドを定義することで、 JPQL やネイティブクエリを指定することができる。  
 コンパイル時に SQL の妥当性が検証されるため、不正な文であればエラーになる。  
@@ -215,6 +215,43 @@ public interface SampleRepository extends JpaRepository<Sample, Integer> {
 
 	@Query("select s from SAMPLE_MASTER s where s.SAMPLE_NAME = :SAMPLE_NAME")
 	List<Sample> findBySampleName(@Param("sampleName") String sampleName);
+```
+
+#### Find by Specification
+
+`Specification#toPredicate(Root, CriteriaQuery, CriteriaBuilder)`を実装したオブジェクトを条件として検索することができる。  
+`Specification`は、ドメイン駆動設計のパターンの１つで、意味を持つ条件（仕様）を表現するクラスのこと。  
+下記は java8 のラムダ式で記述した例。  
+
+```java
+import static org.terasoluna.gfw.common.query.QueryEscapeUtils.*;
+
+public class SampleSpecs {
+
+	public static Specification<Sample> searchCondition(SearchCondition c) {
+		return (sample, query, cb) -> {
+
+			List<Predicate> pre = new ArrayList<>();
+
+			Join<sample, AnotherSample> anotherSample = sample.join("anotherSample", JoinType.INNER);
+
+			if (StringUtils.isNotBlank(condition.getSampleName())) {
+				predicates.add(cb.like(sample.get("sampleName"), toContainingCondition(condition.getSampleName())));
+			}
+			equal(cb, anotherSample.get("anotherSampleId"), c.getAnotherSampleId()).ifPresent(p -> pre.add(p));
+
+			return cb.and(pre.toArray(new Predicate[pre.size()]));
+		};
+	}
+}
+```
+
+生成した`Specification`を引数に検索を実行する。  
+
+```java
+	public Sample findByCondition(SearchCondition condition) {
+		List<Sample> entities = this.repository.findAll(SampleSpecs.searchCondition(condition));
+
 ```
 
 ## Reference
