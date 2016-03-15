@@ -65,7 +65,7 @@ public abstract class AbstractEntity {
 public class Sample extends AbstractEntity  {
 ```
 
-#### Related Tables
+#### Join Tables
 
 エンティティの関係が一対多または多対一の場合は、`@OneToMany`や`@ManyToOne`を付与したエンティティをフィールドにする。  
 `@JoinColumn`で結合条件を指定し、`@where`で条件が指定可能。  
@@ -86,6 +86,20 @@ public class AnotherSample {
 	@ManyToOne
 	@JoinColumn(name = "sample_id", nullable = "false")
 	private Sample sample;
+```
+
+結合表がある場合は、`@JoinTable`で指定することができる。  
+`joinColumns`で、所有者側（このフィールドを定義している側）エンティティのカラムを指定する。  
+`inverseJoinColumns`で、被所有者側エンティティのカラムを指定する。  
+
+```java
+	@OneToMany
+	@JoinTable(
+		name = "sample_attach_file",
+		joinColumns = {@JoinColumn(name = "sample_id")},
+		inverseJoinColumns = {@JoinColumn(name = "attach_file_id")}
+	)
+	List<AttachFile> sampleAttachFiles;
 ```
 
 ### Repository
