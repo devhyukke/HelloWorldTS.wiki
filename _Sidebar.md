@@ -1,5 +1,5 @@
 * [[ホーム|Home]]
-    * [[UNIX コマンド|UnixCommand]]
+    * [[コマンド|Command]]
     * Database
         * [[MySQL|MySQL]]
         * [[MongoDB|MongoDB]]
