@@ -6,9 +6,9 @@ Java による永続化に関する仕様である JPA (Java Persistence API) �
 
 ## Usage
 
-### Entities
+### Entity
 
-#### Standard
+#### Basic
 
 `@Entity`を付与してエンティティを作成する。  
 `@GeneratedValue`で ID の自動生成が可能。   
@@ -88,7 +88,93 @@ public class AnotherSample {
 	private Sample sample;
 ```
 
-### Repositories
+### Repository
+
+#### Basic
+
+`@Repository`を付与し、`JpaRepository`をエンティティと`ID`をパラメータとして継承したインタフェースを作成する。  
+実装クラスは自動生成されるため、作成しない。  
+基本的なエンティティの CRUD は、`JpaRepository`が提供してくれる。  
+
+```java
+@Repository
+public interface SampleRepository extends JpaRepository<Sample, Long> {
+}
+```
+
+リポジトリをインジェクションする。  
+
+```java
+@Service
+@Transactional
+public class SampleService {
+
+	@Autowired
+	private SampleRepository repository;
+```
+
+##### Select
+
+１件を検索する際は、`#findOne(ID)`を実行する。  
+
+```java
+	public Sample findOne(Integer id) {
+		Sample entity = this.repository.findOne(id);
+```
+
+複数件を検索する際は、`#findAll(Iterable<ID>)`を実行する。  
+
+```java
+	public Sample findAll(Iterable<Integer> ids) {
+		List<Sample> entities = this.repository.findAll(ids);
+```
+
+全件数を取得する場合は`#count()`、`ID`の存在を確認する場合は`#exists(ID)`をそれぞれ実行する。  
+
+```java
+	public long count() {
+		return this.repository.count();
+	}
+
+	public boolean exists(Integer id) {
+		return this.repository.exists(id);
+	}
+```
+
+##### Insert or Update
+
+登録または更新する際は、`#save(T)`または`#saveAndFlush(T)`を実行する。  
+`#save(T)`は、永続化する操作を`EntityManager`に蓄積するだけ、`#saveAndFlush(T)`は同様に蓄積した後、永続層（Database）に反映するまで行う処理になっている。  
+一意成約違反があった場合は、Spring によって`DataIntegrityViolationException`がスローされる。  
+
+```java
+	public Sample register(Sample entity) {
+		try {
+			// Case 1
+			entity = this.repository.save(entity);
+			this.repository.flush();
+			// Case 2
+			entity = this.repository.saveAndFlush(entity);
+		} catch (DataIntegrityViolationException e) {
+			// Handle error
+		}
+```
+
+##### Delete
+
+削除する際は、`#delete(ID)`または`#delete(T)`を実行する。  
+
+```java
+	public void delete(Sample entity) {
+		try {
+			// Case 1
+			this.repository.delete(entity.getSampleId());
+			// Case 2
+			this.repository.delete(entity);
+		} catch (EmptyResultDataAccessException e) {
+			// Handle error
+		}
+```
 
 ## Reference
 
