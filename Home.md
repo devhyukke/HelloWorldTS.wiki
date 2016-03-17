@@ -1,14 +1,20 @@
-# Knowledge
+# Hello World!!T.S. Project
 
-ナレッジのまとめ
+Hello World!!T.S. プロジェクト
 
 ## Description
 
-自身のナレッジをまとめています。
+Hello World!!T.S. プロジェクトの情報をまとめています。
 
 ## Usage
 
-### My Template for README and Wiki
+### Knowledge
+
+#### Frameworks and Library
+
+各 Wiki ページを参照。
+
+#### My Template for README and Wiki
 
 GitHub の README や Wiki のオリジナルのテンプレートは以下の通り。
 
