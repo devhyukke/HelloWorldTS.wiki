@@ -6,6 +6,9 @@ Java による永続化に関する仕様である JPA (Java Persistence API) �
 
 ## Usage
 
+使用方法は、以下の通り。  
+バージョンは、`org.springframework.boot 1.2.3`による実装時に使用されていた`spring-data-jpa-1.7.2`を元に記載している。 
+
 ### Entity
 
 #### Basic
@@ -265,6 +268,55 @@ public class SampleSpecs {
 	public Sample findByCondition(SearchCondition condition) {
 		List<Sample> entities = this.repository.findAll(SampleSpecs.searchCondition(condition));
 
+```
+
+##### Pageable
+
+検索時の件数を制限し、ページングを実装するには、`Pageable`を使用する。  
+`Pageable`を引数に取るリポジトリの検索を呼び出す。  
+
+```java
+	public Page<Sample> findPageByCondition(
+	        SampleSearchCondition condition, Pageable pageable) {
+
+		Page<Sample> result = this.repository.findAll(SampleSpecs.searchCondition(condition), pageable);
+		if (result.getTotalElements() > 0 && result.getNumberOfElements() <= 0) {
+			// XXX 削除された直後に呼ばれた場合に 0 件になっている可能性があるため、 1 ページ前の Pageable で再検索
+			result = this.findPageByCondition(condition, pageable.previousOrFirst());
+		}
+		return result;
+	}
+```
+
+上位のレイヤなどで`Pageable`をパラメータに指定し、返却された`Page`を処理する。  
+`Page#getContent()`で検索結果のリストが取得できる。  
+web のフレームワークであれば、`@PageableDefault`を付与したパラメータを指定することで、デフォルトを設定した`Pageable`オブジェクトを取得できる。  
+`size`属性で件数を、`sort`属性で順序を、`direction`で昇順または降順をそれぞれ指定可能。  
+以下は Spring Web MVC の実装例。  
+
+```java
+	@RequestMapping(value = "search", method = RequestMethod.GET)
+	public String search(
+			@Validated MaintenanceRecordSearchForm form,
+			BindingResult result,
+			@PageableDefault(size = 30, sort = "sampleId", direction = Direction.DESC) Pageable pageable,
+			Model model) {
+
+		if (result.hasErrors()) {
+			return "sample/search";
+		}
+
+		SampleSearchCondition condition = new SampleSearchCondition();
+		// XXX Do something...
+		Page<Sample> page = this.sampleService.findPageByCondition(condition, pageable);
+		if (page.getTotalElements() > 0) {
+			model.addAttribute("samples", page.getContent());
+			model.addAttribute("page", page);
+		} else {
+			model.addAttribute(ResultMessages.info().add("success.message.key"));
+		}
+		return "sample/search";
+	}
 ```
 
 #### Find by Entity Manager
