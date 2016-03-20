@@ -57,6 +57,21 @@ public class SampleController {
 			Model model) {
 ```
 
+#### Other Parameters
+
+##### Http Servlet Request and Response
+
+引数に指定することで、リクエストやレスポンスを直接取得することができる。  
+
+```java
+
+	@RequestMapping(value = "login", method = RequestMethod.POST)
+	public String showDetail(
+			HttpServletRequest request,
+			HttpServletResponse response,
+			Model model) {
+```
+
 #### Model Attribute
 
 リクエストをマッピングする前に、`Model`へのバインディングする場合は、`@ModelAttribute`を付与したメソッドを定義する。  
