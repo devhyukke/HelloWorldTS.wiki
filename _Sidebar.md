@@ -13,3 +13,6 @@
             * [[Spring Boot|SpringBoot]]
     * Template Engine
         * [[Thymeleaf|Thymeleaf]]
+    * Script Library
+        * [[jQuery]]
+        * [[Bootstrap]]
