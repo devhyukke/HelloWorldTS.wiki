@@ -10,7 +10,7 @@ Hello World!!T.S. プロジェクトの情報をまとめています。
 
 ### Knowledge
 
-#### Frameworks and Library
+#### Frameworks and Libraries
 
 各 Wiki ページを参照。
 
