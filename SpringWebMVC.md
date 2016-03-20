@@ -15,7 +15,7 @@ Spring で Web アプリケーションを作るための機能を提供する�
 
 `@Controller`を付与してコントローラを作成する。  
 `@RequestMapping`でリクエストのハンドリング先を指定する。  
-戻り値に指定するものは、JSP やテンプレートエンジンを組み込んだ HTML など。  
+戻り値には、JSP やテンプレートエンジンを組み込んだ HTML などのビューを指定する。  
 
 ```java
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -130,19 +130,70 @@ TODO 未記載
 
 #### Basic
 
-フォームは、特に何も指定せず POJO で作成する。  
+フォームは、特に継承やアノテーションの付与などは行わず POJO で作成する。  
 
 ```java
 public class SampleForm {
 
 	private String sampleName;
+
+	public String getSampleName() {
+		return this.sampleName;
+	}
+
+	public void setSampleName(String sampleName) {
+		this.sampleName = sampleName;
+	}
 ```
 
 #### Validations
 
-TODO 未記載
+フォームへの入力値の妥当性を検証する場合は、検証用のアノテーションを付与する。  
+`groups`属性を指定することで、検証する対象をグループで限定することができる。  
+`@Valid`を付与することで、入れ子になったオブジェクトを検証することが可能。  
 
-* BindingResult
+```java
+public class SampleForm {
+	public static interface Update {};
+	public static interface Delete {};
+
+	@NotNull(groups = {Update.class, Delete.class})
+	private Integer sampleId;
+
+	@NotNull
+	private SampleStatus status;
+
+	@Valid
+	List<AnotherSampleForm> anotherSamples;
+```
+
+指定可能なアノテーションは、以下のようなものがある。  
+
+|アノテーション|種別|意味|
+|---|---|---|
+|`@NotNull`|javax|`null`ではないこと|
+|`@Range`|hibernate|`min`以上`max`以下の値であること|
+|`@Digits`|javax|整数の桁数が`integer`、小数点以下の桁数が`fraction`|
+|`@Length`|hibernate|`min`以上`max`以下の桁数であること|
+
+`@Valid`を付与したコントローラのパラメータに指定し、検証したフォームの処理を実行する。  
+検証の結果エラーがあったかどうかは、`BindingResult#hasErrors()`で判定する。  
+
+```java
+	@RequestMapping(value = "create", method = RequestMethod.POST)
+	public String create(
+			@Validated SampleForm sampleForm,
+			BindingResult result,
+			Model model,
+			RedirectAttributes attributes) {
+
+		if (result.hasErrors()) {
+			model.addAttribute(new Sample);
+			return "as_reports/create";
+		}
+
+		// XXX Do something...
+```
 
 ### View
 
