@@ -6,6 +6,9 @@ Spring で Web アプリケーションを作るための機能を提供する�
 
 ## Usage
 
+使用方法は、以下の通り。  
+バージョンは、`org.springframework.boot 1.2.3`による実装時に使用されていた`spring-webmvc-4.1.6`を元に記載している。  
+
 ### Controller
 
 #### Basic
@@ -28,15 +31,31 @@ public class SampleController {
 }
 ```
 
-#### Arguments
+#### Model
 
-TODO
+`Model`に設定した値が`HttpServletRequest`に設定される。  
 
-* SessionStatus
-* Model
-* Request Parameter
-* BindingResult
-* Redirect Attributes
+```java
+	@RequestMapping(method = RequestMethod.GET)
+	public String show(Model model) {
+		List<Sample> samples = new ArrayList<>();
+		model.addAttribute("samples", samples);
+```
+
+#### Request Parameter
+
+`@RequestParam`を付与することで、リクエストパラメータを取得することができる。  
+名前が同じであればアノテーション引数は省略可能。  
+属性`required`で必須かどうかを設定する。  
+
+```java
+	// URL が /detail?id=1&name=sample でクライアントからリクエスト
+	@RequestMapping(value = "detail", method = RequestMethod.GET)
+	public String showDetail(
+			@RequestParam id, 
+			@RequestParam(value = "name", required = false) sampleName,
+			Model model) {
+```
 
 #### Model Attribute
 
@@ -58,9 +77,54 @@ TODO
 ```java
 @Controller
 @RequestMapping("sample")
-@SessionAttributes(value = { "sampleForm", "samplePageable" })
+@SessionAttributes(value = { "sampleSearchForm", "sampleForm" })
 public class AsReportController {
 ```
+
+処理が完了した際は、`SessionStatus#setComplete()`でセッションのデータを破棄する。  
+
+```java
+	@RequestMapping(value = "search/clear", method = RequestMethod.GET)
+	public String searchClear(SessionStatus sessionStatus) {
+		sessionStatus.setComplete();
+		return "redirect:/samples";
+	}
+```
+
+#### Forward
+
+戻り値に`forward:`を付与した URL 文字列を指定することで、指定した URL に遷移することができる。  
+
+```java
+	@RequestMapping(value = "create", method = RequestMethod.POST)
+	public String create(RedirectAttributes attributes) {
+
+		// XXX Do something...
+
+		return "forward:/samples/detail?id=" + sample.getId();
+```
+
+#### Redirect
+
+戻り値に`redirect:`を付与した URL 文字列を指定することで、指定した URL にリダイレクトすることができる。  
+`RedirectAttributes`を使用して、Spring バージョン`3.1` から導入された Flash Scope でリダイレクト先にパラメータを指定することができる。  
+外部の URL を直接指定することも可能。  
+
+```java
+	@RequestMapping(value = "create", method = RequestMethod.POST)
+	public String create(RedirectAttributes attributes) {
+
+		// XXX Do something...
+
+		ResultMessages messages = ResultMessages.success().add("success.message.key");
+		attributes.addFlashAttribute(messages);
+		return "redirect:/samples/detail?id=" + sample.getId();
+	}
+```
+
+### Rest Controller
+
+TODO 未記載
 
 ### Form
 
@@ -77,6 +141,8 @@ public class SampleForm {
 #### Validations
 
 TODO 未記載
+
+* BindingResult
 
 ### View
 
