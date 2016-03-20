@@ -11,8 +11,6 @@ Spring で Web アプリケーションを作るための機能を提供する�
 
 ### Controller
 
-#### Basic
-
 `@Controller`を付与してコントローラを作成する。  
 `@RequestMapping`でリクエストのハンドリング先を指定する。  
 戻り値には、JSP やテンプレートエンジンを組み込んだ HTML などのビューを指定する。  
@@ -143,8 +141,6 @@ TODO 未記載
 
 ### Form
 
-#### Basic
-
 フォームは、特に継承やアノテーションの付与などは行わず POJO で作成する。  
 
 ```java
@@ -212,8 +208,6 @@ public class SampleForm {
 
 ### View
 
-#### Basic
-
 ビューに当たるリソースを作成する。  
 下記は、テンプレートエンジンに Thymeleaf を使用した例。  
 
@@ -237,8 +231,6 @@ public class SampleForm {
 ### Configuration
 
 設定は、Spring Boot で定義した例。  
-
-#### Basic
 
 任意の設定クラスに`DispatcherServlet`の初期設定を定義する。
 
