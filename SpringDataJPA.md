@@ -11,8 +11,6 @@ Java による永続化に関する仕様である JPA (Java Persistence API) �
 
 ### Entity
 
-#### Basic
-
 `@Entity`を付与してエンティティを作成する。  
 `@GeneratedValue`で ID の自動生成が可能。   
 デフォルトでテーブル名やカラム名の「_（アンダースコア）」をキャメルケースに置き換えた名前がクラス名またはフィールド名になるが、差異があるなど必要であれば`@Table`や`@Column`で名称を指定する。  
@@ -106,8 +104,6 @@ public class AnotherSample {
 ```
 
 ### Repository
-
-#### Basic
 
 `@Repository`を付与し、`JpaRepository`をエンティティと`ID`をパラメータとして継承したインタフェースを作成する。  
 実装クラスは自動生成されるため、作成しない。  
