@@ -40,6 +40,8 @@ public class SampleController {
 		model.addAttribute("samples", samples);
 ```
 
+順序が保証されるクラスの実装である`ModelMap`を使用してもよい。  
+
 #### Request Parameter
 
 `@RequestParam`を付与することで、リクエストパラメータを取得することができる。  
