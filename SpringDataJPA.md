@@ -106,8 +106,8 @@ public class AnotherSample {
 ### Repository
 
 `@Repository`を付与し、`JpaRepository`をエンティティと`ID`をパラメータとして継承したインタフェースを作成する。  
-実装クラスは自動生成されるため、作成しない。  
-基本的なエンティティの CRUD は、`JpaRepository`が提供してくれる。  
+実装クラスは自動生成されるため作成しない。  
+基本的なエンティティへの CRUD などは、JPA が提供するリポジトリの末端に当たるインタフェース`JpaRepository`が提供してくれる。  
 
 ```java
 @Repository
