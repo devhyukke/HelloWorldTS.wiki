@@ -96,7 +96,8 @@ public class SampleController {
 public class AsReportController {
 ```
 
-処理が完了した際は、`SessionStatus#setComplete()`でセッションのデータを破棄する。  
+処理が完了したときや開始するときなど、`SessionStatus#setComplete()`でセッションのデータを破棄させることができる。  
+レスポンス後に処理されるため、このメソッド前後でセッションに新たなデータを格納しても、破棄されて無効になってしまうため注意が必要。  
 
 ```java
 	@RequestMapping(value = "search/clear", method = RequestMethod.GET)
