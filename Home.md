@@ -1,10 +1,10 @@
-# Hello World!!T.S. Project
+# Hello WorldTS!! Project
 
-Hello World!!T.S. プロジェクト
+Hello WorldTS!! プロジェクト
 
 ## Description
 
-Hello World!!T.S. プロジェクトの情報をまとめています。
+プロジェクトの情報やナレッジのまとめ。
 
 ## Usage
 
