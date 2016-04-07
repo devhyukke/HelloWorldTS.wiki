@@ -65,11 +65,17 @@ public class SampleController {
 
 ```java
 
-	@RequestMapping(value = "login", method = RequestMethod.POST)
-	public String showDetail(
-			HttpServletRequest request,
-			HttpServletResponse response,
-			Model model) {
+	@RequestMapping(value = "index", method = RequestMethod.POST)
+	public String showDetail(HttpServletRequest request, HttpServletResponse response) {
+```
+
+##### Http Session
+
+引数にセッションを指定することができる。  
+
+```java
+	@RequestMapping(value = "index", method = RequestMethod.POST)
+	public String showDetail(HttpSession session, Model model) {
 ```
 
 #### Model Attribute
