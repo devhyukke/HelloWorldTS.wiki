@@ -175,6 +175,58 @@ $ yum install sample.rpm
     * `yum reinstall sample.rpm` パッケージを再インストール
     * `yum info sample.rpm` パッケージの情報を表示
 
+### Shell Script
+
+#### Variables
+
+```sh
+var1=sample
+var2=sample2
+
+echo $var1
+echo ${var2}
+```
+
+* `=`の前後にスペースは空けない
+* 変数はそのスクリプト内でのみ有効
+* 他のスクリプトに影響した変数は、`export`による環境変数を利用
+
+#### If Statement
+
+```sh
+if [ sample==1 ]; then
+    // Do something...
+elif [ sample==2 ]; then
+    // Do something...
+else 
+    // Do something...
+fi
+```
+
+* 条件では、`0`か`0`以外かの真偽値を指定して判定
+* 通常は１行につき１つのみ記述できるコマンドを、複数個記述するために指定
+
+### For Statement
+
+```sh
+array=(aaa bbb ccc)
+for data in ${array[@]}; do
+  // Do something...
+  echo $data
+done
+```
+
+### Exit
+
+```sh
+exit 0
+```
+
+* 数値は終了ステータスを表す
+* 慣例として、`0`を正常終了、`1`（もしくは`0`以外の数値）を異常終了とすることが多い
+
 ## Reference
 
 * [空のファイルを作る２つの方法](http://qiita.com/kaw/items/3bbd6c2da1dde92bd8e5)
+* [Linuxのシェルスクリプト変数の記号あれこれ](http://kajitiluna.hatenablog.com/entry/20111023/1319381392)
+* [配列の全要素をループで取得する](http://reiki4040.hatenablog.com/entry/20110208/1297171057)
