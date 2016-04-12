@@ -13,6 +13,7 @@
         * Spring Framework
             * [[Spring Web MVC|SpringWebMVC]]
             * [[Spring Data JPA|SpringDataJPA]]
+            * [[Spring Batch|SpringBatch]]
             * [[Spring Boot|SpringBoot]]
     * Template Engine
         * [[Thymeleaf|Thymeleaf]]
