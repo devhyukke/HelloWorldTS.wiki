@@ -85,6 +85,15 @@ $ mv source ./dest
 
 * `mv source.txt dest.txt` ファイル名が指定された場合は名前を変更
 
+#### chmod - パーミッションを変更
+
+```
+$ chmod +x *.sh
+$ chmod 755 sample.csv
+```
+
+* 記号または数値（8進数）でモードを指定
+
 #### tail - ファイルの末尾を表示
 
 ```
