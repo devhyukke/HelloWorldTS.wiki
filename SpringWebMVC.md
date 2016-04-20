@@ -215,6 +215,12 @@ public class SampleForm {
 		// XXX Do something...
 ```
 
+* フォームが指定されていない場合、`BindingResult`を指定すると`java.lang.IllegalStateException`が発生する。  
+
+    ```java
+    java.lang.IllegalStateException: An Errors/BindingResult argument is expected to be declared immediately after the model attribute, the @RequestBody or the @RequestPart arguments to which they apply: public java.lang.String XXXXController.xxxxmethod(.....)
+    ```
+
 ### View
 
 ビューに当たるリソースを作成する。  
