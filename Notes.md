@@ -17,3 +17,6 @@ Enum の判定は、`#equals(Enum)`より`==`を使用した方がいい。
 * 参考
     * [enum の比較は安心して == を使ってください](http://etc9.hatenablog.com/entry/2013/10/03/092927)
 
+## Reference
+
+* [モダンなWebプロジェクトにおけるベストプラクティス](http://postd.cc/best-practices-in-modern-web-projects/)
