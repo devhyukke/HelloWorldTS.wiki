@@ -91,6 +91,25 @@ long count = list.stream()
         * `#sum()`
         * 終端操作が実行されて、はじめて中間操作も評価される
 
+#### Example
+
+型変換  
+
+```java
+		// Sample -> SampleCsv
+		List<Sample> samples = this.repository.findAllByIds(ids);
+		List<SampleCsv> csvDatas = samples.stream()
+				.map(sample -> this.mapper.map(sample, SampleCsv.class))
+				.collect(Collectors.toList());
+```
+
+フィルタリング  
+
+```java
+		dto.getAnotherSample.stream()
+				.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
+```
+
 ### Optional
 
 `null`かもしれない値を表現する。  
@@ -117,30 +136,93 @@ Optional.ofNullable(sample.getName())
         ifPresent(name -> System.out.println(name));
 ```
 
-### Others Examples
+### Date and Time
 
-#### Type Conversion
-
-`Sample`を`SampleCsv`に型変換する例。  
+新設された API で日付を処理する。  
+従来の日付との互換が面倒だが、日付の計算がしやすい。  
 
 ```java
-
-		List<Sample> samples = this.repository.findAllByIds(ids);
-		List<SampleCsv> csvDatas = samples.stream()
-				.map(sample -> this.mapper.map(sample, SampleCsv.class))
-				.collect(Collectors.toList());
+	LocalDate lastYearsDay = LocalDate.now()
+			.plusYears(1);
 ```
 
-#### Filtering
+|クラス|概要|例|
+|---|---|---|
+|`java.time.LocalDate`|日付|2016-04-24|
+|`java.time.LocalTime`|時刻|15:29:18.393|
+|`java.time.LocalDateTime`|日付と時刻を合わせた日時  内部に`LocalDate``LocalTime`のインスタンスを保持|2016-04-24T15:29:18.393|
+|`java.time.ZonedDateTime`|タイムゾーンを有する日時|2016-04-24T15:29:18.394+09:00[Asia/Tokyo]|
+|`java.time.OffsetDateTime`|オフセット（時差）を有する日時|2016-04-24T15:29:18.394+09:00|
 
-プロパティが空でないものだけにフィルタリングする例。  
+* 基本的に従来の日付`Date`や`Calendar`などとは別の API であり直接の互換性はない
+    * `java.time.format.DateTimeFormatter` フォーマッターを使用することで日付および時刻の文字列出力や解析を行う
+    * `java.time.Instance` インスタンスを経由することで、従来の`Date`と相互変換が可能
+    * `java.time.ZoneId` タイムゾーン（Asia/Tokyoなど）を特定する ID
+        * `ZoneId.systemDefault()`でシステムデフォルトのゾーンIDを取得
+
+#### Example
+
+現在の日付を取得（`#now()`）
 
 ```java
-		dto.getAnotherSample.stream()
-				.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
+	LocalDate today = LocalDate.now();
+```
+
+従来の日付との相互変換（`#from(TemporalAccessor temporal)`など）
+
+```java
+	Date src = Calendar.getInstance().getTime();
+
+	// java.util.Date -> java.time.LocalDate
+	LocalDate dest1 = LocalDate.from(src.toInstant().atZone(ZoneId.systemDefault()));
+	// java.util.Date -> java.time.LocalDateTime
+	LocalDateTime dest2 = LocalDateTime.from(src.toInstant().atZone(ZoneId.systemDefault()));
+	LocalDateTime dest3 = LocalDateTime.ofInstant(src.toInstant(), ZoneId.systemDefault());
+```
+
+```java
+	LocalDate src1 = LocalDate.now();
+	LocalDateTime src2 = LocalDateTime.now();
+
+	// java.time.LocalDate -> java.util.Date
+	Date dest1 = Date.from(src1.atStartOfDay(ZoneId.systemDefault()).toInstant());
+	// java.time.LocalDateTime -> java.util.Date
+	Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
+```
+
+* `ZoneId`を指定せずに変換しようとすると例外が発生
+
+    ```java
+Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDate from TemporalAccessor: 2016-04-24T07:24:39.014Z of type java.time.Instant
+    ```
+
+新設された日付同士の相互変換
+
+```java
+	// java.time.LocalDate -> java.time.LocalDateTime
+	LocalDate src1 = LocalDate.now();
+	LocalDateTime dest1 = src1.atStartOfDay();
+	// java.time.LocalDateTime -> java.time.LocalDate
+	LocalDateTime src2 = LocalDateTime.now();
+	LocalDate dest2 = src2.toLocalDate();
+```
+
+フォーマットされた文字列との相互変換（`#format(String)`や`#parse(String, DateTimeFormatter)`など）
+
+```java
+	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+
+	// -> String
+	LocalDate src1 = LocalDate.now();
+	String dest1 = formatter.format(src1);
+	// String ->
+	String src2 = "2016/04/24";
+	LocalDate dest2 = LocalDate.from(formatter.parse(src2));
+	LocalDate dest3 = LocalDate.parse(src2, formatter);
 ```
 
 ## Reference
 
 * [Java 8 新機能つまみぐい](http://qiita.com/oohira/items/9c13f92815266cc5112c)  
 * [Javaメソッド参照メモ](http://www.ne.jp/asahi/hishidama/home/tech/java/methodreference.html)
+* [Java8の日時APIはとりあえずこれだけ覚えとけ](http://qiita.com/tag1216/items/91a471b33f383981bfaa)
