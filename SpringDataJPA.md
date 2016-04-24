@@ -12,8 +12,6 @@ Java による永続化に関する仕様である JPA (Java Persistence API) �
 ### Entity
 
 `@Entity`を付与してエンティティを作成する。  
-`@GeneratedValue`で ID の自動生成が可能。   
-デフォルトでテーブル名やカラム名の「_（アンダースコア）」をキャメルケースに置き換えた名前がクラス名またはフィールド名になるが、差異があるなど必要であれば`@Table`や`@Column`で名称を指定する。  
 
 ```java
 @Entity
@@ -25,12 +23,19 @@ public class Sample {
 	private Integer sampleId;
 ```
 
+* `@GeneratedValue`で ID の自動生成が可能   
+* デフォルトでテーブル名やカラム名の「_（アンダースコア）」をキャメルケースに置き換えた名前がクラス名またはフィールド名になる
+* 名称に差異があるなど必要であれば`@Table`や`@Column`で名称を指定  
+
 `@Enumerated`を付与することで、`enum`で定義した定数に変換が可能となる。  
 
 ```java
 	@Enumerated(EnumType.STRING)
 	private SampleStatus status;
 ```
+
+* `EnumType#STRING` 列挙名をマッピング
+* `EnumType#ORDER` 列挙の順序をマッピング
 
 #### Abstract Class
 
@@ -69,7 +74,6 @@ public class Sample extends AbstractEntity  {
 #### Join Tables
 
 エンティティの関係が一対多または多対一の場合は、`@OneToMany`や`@ManyToOne`を付与したエンティティをフィールドにする。  
-`@JoinColumn`で結合条件を指定し、`@where`で条件が指定可能。  
 
 ```java
 @Entity
@@ -89,9 +93,9 @@ public class AnotherSample {
 	private Sample sample;
 ```
 
+* `@JoinColumn`で結合条件を指定し、`@where`で条件が指定可能  
+
 結合表がある場合は、`@JoinTable`で指定することができる。  
-`joinColumns`で、所有者側（このフィールドを定義している側）エンティティのカラムを指定する。  
-`inverseJoinColumns`で、被所有者側エンティティのカラムを指定する。  
 
 ```java
 	@OneToMany
@@ -102,6 +106,9 @@ public class AnotherSample {
 	)
 	List<AttachFile> sampleAttachFiles;
 ```
+
+* `joinColumns` 所有者側（このフィールドを定義している側）エンティティのカラムを指定  
+* `inverseJoinColumns` 被所有者側エンティティのカラムを指定  
 
 ### Repository
 
@@ -157,7 +164,6 @@ public class SampleService {
 ##### Insert or Update
 
 登録または更新する際は、`#save(T)`または`#saveAndFlush(T)`を実行する。  
-`#save(T)`は、永続化する操作を`EntityManager`に蓄積するだけ、`#saveAndFlush(T)`は同様に蓄積した後、永続層（Database）に反映するまで行う処理になっている。  
 
 ```java
 	public Sample register(Sample entity) {
@@ -171,6 +177,9 @@ public class SampleService {
 			// Handle error
 		}
 ```
+
+* `#save(T)` 永続化する操作を`EntityManager`に蓄積するのみ
+* `#saveAndFlush(T)` 上記と同様に蓄積した後、永続層（Database）に反映するまで実施  
 
 ##### Delete
 
@@ -217,7 +226,6 @@ public interface SampleRepository extends JpaRepository<Sample, Integer> {
 #### Find by Query Annotation
 
 `@Query`を付与したメソッドを定義することで、 JPQL やネイティブクエリを指定することができる。  
-コンパイル時に SQL の妥当性が検証されるため、不正な文であればエラーになる。  
 
 ```java
 public interface SampleRepository extends JpaRepository<Sample, Integer> {
@@ -229,11 +237,12 @@ public interface SampleRepository extends JpaRepository<Sample, Integer> {
 	List<Sample> findBySampleName(@Param("sampleName") String sampleName);
 ```
 
+* コンパイル時に SQL の妥当性が検証されるため、不正な文であればエラーが発生  
+
 #### Find by Specification
 
 `Specification#toPredicate(Root, CriteriaQuery, CriteriaBuilder)`を実装したオブジェクトを条件として検索することができる。  
-`Specification`は、ドメイン駆動設計のパターンの１つで、意味を持つ条件（仕様）を表現するクラスのこと。  
-下記は java8 のラムダ式で記述した例。  
+`Specification`は、ドメイン駆動設計のパターンの１つで、意味を持つ条件（仕様）を表現するクラスのこと。    
 
 ```java
 import static org.terasoluna.gfw.common.query.QueryEscapeUtils.*;
@@ -286,11 +295,9 @@ public class SampleSpecs {
 
 上位のレイヤなどで`Pageable`をパラメータに指定し、返却された`Page`を処理する。  
 `Page#getContent()`で検索結果のリストが取得できる。  
-web のフレームワークであれば、`@PageableDefault`を付与したパラメータを指定することで、デフォルトを設定した`Pageable`オブジェクトを取得できる。  
-`size`属性で件数を、`sort`属性で順序を、`direction`で昇順または降順をそれぞれ指定可能。  
-以下は Spring Web MVC の実装例。  
 
 ```java
+	// Spring Web MVC
 	@RequestMapping(value = "search", method = RequestMethod.GET)
 	public String search(
 			@Validated MaintenanceRecordSearchForm form,
@@ -315,11 +322,13 @@ web のフレームワークであれば、`@PageableDefault`を付与したパ�
 	}
 ```
 
+* web のフレームワークであれば、`@PageableDefault`を付与したパラメータを指定することで、デフォルトを設定した`Pageable`オブジェクトを取得可能  
+* `size`属性で件数を、`sort`属性で順序を、`direction`で昇順または降順をそれぞれ指定可能  
+* 順序のみであれば`@SortDefault`で指定可能
+
 #### Find by Entity Manager
 
 `EntityManager#createNativeQuery(String)`を使用することで、直接 SQL を記載して実行することができる。  
-妥当性が検証されることによってエラーになり定義できないような SQL の文法があった場合に有効である。  
-データベースに対して文法が不正であったり、構文が不正になった場合は、実行時にエラーが発生する。  
 
 ```java
 	@Autowired
@@ -333,14 +342,15 @@ web のフレームワークであれば、`@PageableDefault`を付与したパ�
 	}
 ```
 
-`EntityManager#createQuery(String, T)`であれば、JPQL が指定可能。  
+* 妥当性が検証されることによってエラーになり定義できないような SQL の文法があった場合に有効  
+* データベースに対して文法が不正であったり、構文が不正になった場合は、実行時にエラーが発生  
+* `EntityManager#createQuery(String, T)`であれば、JPQL が指定可能。  
 
 ### Other Components
 
 #### Auditing
 
 共通で必要になることがある作成者や更新者は、`AuditorAware`を実装することで横断的に挿入することができる。  
-Spring Security を介してログインユーザを取得することも可能。  
 
 ```java
 	@Bean(name = "auditorAware")
@@ -358,7 +368,9 @@ Spring Security を介してログインユーザを取得することも可能�
 	}
 ```
 
-また、同様に作成日や更新日は、`DateTimeProvider`を実装することで横断的に挿入することができる。  
+* Spring Security を介してログインユーザを取得することも可能  
+
+同様に作成日や更新日は、`DateTimeProvider`を実装することで横断的に挿入することができる。  
 
 ```java
 	@Bean(name = "dateTimeProvider")
