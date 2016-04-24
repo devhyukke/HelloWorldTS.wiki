@@ -9,10 +9,10 @@ Java SE のバージョン 8 の新機能。
 ### Lambda
 
 メソッド引数に処理をそのまま渡す、JavaScript のような記述ができる。  
-
-コレクションのソート処理を例として、従来の記述は以下の通り。  
+コレクションのソート処理の例。  
 
 ```java
+// Java7 before
 Collections.sort(list, new Comparator<String>() {
     @Override
     public int compare(String a, String b) {
@@ -21,9 +21,8 @@ Collections.sort(list, new Comparator<String>() {
 });
 ```
 
-ラムダ式に置き換えた記述は以下の通り。  
-
 ```java
+// Java8
 Collections.sort(list, (a, b) -> a.compareToIgnoreCase(b));
 ```
 
@@ -55,13 +54,35 @@ names.stream().map(Person::new);
 * 変数のメソッドに引数を指定する場合は、変数名とメソッド名を`::`で連結して指定
 * 引数のメソッドを呼び出す場合は、クラス名とメソッド名を`::`で連結して指定
 
+#### Example
+
+for 文
+
+```java
+List<String> languages = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
+Sample sample = new Sample();
+
+// Java7 before
+for (String language : languages) {
+    sample.doSomething(language);
+}
+```
+
+```java
+// Java8
+// Lambda
+languages.forEach(language -> sample.doSomething(language));
+// Method Reference
+languages.forEach(sample::doSomething);
+```
+
 ### Stream
 
 データ集合に対する処理を流れるように記述できる。  
-
-コレクションの件数カウント処理を例として、従来の記述は以下の通り。  
+コレクションの件数カウント処理を例。  
 
 ```java
+// Java7 before
 List<String> list = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
 int count = 0;
 for (String language : list) {
@@ -71,9 +92,8 @@ for (String language : list) {
 }
 ```
 
-ストリームを利用した記述は以下の通り。  
-
 ```java
+// Java8
 long count = list.stream()
         .filter(language -> language.startsWith("C"))
         .sum();
@@ -96,27 +116,26 @@ long count = list.stream()
 型変換  
 
 ```java
-		// Sample -> SampleCsv
-		List<Sample> samples = this.repository.findAllByIds(ids);
-		List<SampleCsv> csvDatas = samples.stream()
-				.map(sample -> this.mapper.map(sample, SampleCsv.class))
-				.collect(Collectors.toList());
+// Sample -> SampleCsv
+List<Sample> samples = this.repository.findAllByIds(ids);
+List<SampleCsv> csvDatas = samples.stream()
+		.map(sample -> this.mapper.map(sample, SampleCsv.class))
+		.collect(Collectors.toList());
 ```
 
 フィルタリング  
 
 ```java
-		dto.getAnotherSample.stream()
-				.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
+dto.getAnotherSample.stream()
+		.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
 ```
 
 ### Optional
 
 `null`かもしれない値を表現する。  
 
-従来の記述は以下の通り。  
-
 ```java
+// Java7 before
 String name = sample.getName();
 if (name == null) {
     name = "no name";
@@ -124,14 +143,14 @@ if (name == null) {
 System.out.println(name);
 ```
 
-オプショナルを利用した記述は以下の通り。  
-
 ```java
+// Java8
 Optional<String> value = Optional.ofNullable(sample.getName());
 String name = value.orElse("no name");
 ```
 
 ```java
+// Java8
 Optional.ofNullable(sample.getName())
         ifPresent(name -> System.out.println(name));
 ```
@@ -142,8 +161,8 @@ Optional.ofNullable(sample.getName())
 従来の日付との互換が面倒だが、日付の計算がしやすい。  
 
 ```java
-	LocalDate lastYearsDay = LocalDate.now()
-			.plusYears(1);
+LocalDate lastYearsDay = LocalDate.now()
+		.plusYears(1);
 ```
 
 |クラス|概要|例|
@@ -165,29 +184,29 @@ Optional.ofNullable(sample.getName())
 現在の日付を取得（`#now()`）
 
 ```java
-	LocalDate today = LocalDate.now();
+LocalDate today = LocalDate.now();
 ```
 
 従来の日付との相互変換（`#from(TemporalAccessor temporal)`など）
 
 ```java
-	Date src = Calendar.getInstance().getTime();
+Date src = Calendar.getInstance().getTime();
 
-	// java.util.Date -> java.time.LocalDate
-	LocalDate dest1 = LocalDate.from(src.toInstant().atZone(ZoneId.systemDefault()));
-	// java.util.Date -> java.time.LocalDateTime
-	LocalDateTime dest2 = LocalDateTime.from(src.toInstant().atZone(ZoneId.systemDefault()));
-	LocalDateTime dest3 = LocalDateTime.ofInstant(src.toInstant(), ZoneId.systemDefault());
+// java.util.Date -> java.time.LocalDate
+LocalDate dest1 = LocalDate.from(src.toInstant().atZone(ZoneId.systemDefault()));
+// java.util.Date -> java.time.LocalDateTime
+LocalDateTime dest2 = LocalDateTime.from(src.toInstant().atZone(ZoneId.systemDefault()));
+LocalDateTime dest3 = LocalDateTime.ofInstant(src.toInstant(), ZoneId.systemDefault());
 ```
 
 ```java
-	LocalDate src1 = LocalDate.now();
-	LocalDateTime src2 = LocalDateTime.now();
+LocalDate src1 = LocalDate.now();
+LocalDateTime src2 = LocalDateTime.now();
 
-	// java.time.LocalDate -> java.util.Date
-	Date dest1 = Date.from(src1.atStartOfDay(ZoneId.systemDefault()).toInstant());
-	// java.time.LocalDateTime -> java.util.Date
-	Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
+// java.time.LocalDate -> java.util.Date
+Date dest1 = Date.from(src1.atStartOfDay(ZoneId.systemDefault()).toInstant());
+// java.time.LocalDateTime -> java.util.Date
+Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
 ```
 
 * `ZoneId`を指定せずに変換しようとすると例外が発生
@@ -199,26 +218,26 @@ Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDa
 新設された日付同士の相互変換
 
 ```java
-	// java.time.LocalDate -> java.time.LocalDateTime
-	LocalDate src1 = LocalDate.now();
-	LocalDateTime dest1 = src1.atStartOfDay();
-	// java.time.LocalDateTime -> java.time.LocalDate
-	LocalDateTime src2 = LocalDateTime.now();
-	LocalDate dest2 = src2.toLocalDate();
+// java.time.LocalDate -> java.time.LocalDateTime
+LocalDate src1 = LocalDate.now();
+LocalDateTime dest1 = src1.atStartOfDay();
+// java.time.LocalDateTime -> java.time.LocalDate
+LocalDateTime src2 = LocalDateTime.now();
+LocalDate dest2 = src2.toLocalDate();
 ```
 
 フォーマットされた文字列との相互変換（`#format(String)`や`#parse(String, DateTimeFormatter)`など）
 
 ```java
-	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
+DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
 
-	// -> String
-	LocalDate src1 = LocalDate.now();
-	String dest1 = formatter.format(src1);
-	// String ->
-	String src2 = "2016/04/24";
-	LocalDate dest2 = LocalDate.from(formatter.parse(src2));
-	LocalDate dest3 = LocalDate.parse(src2, formatter);
+// -> String
+LocalDate src1 = LocalDate.now();
+String dest1 = formatter.format(src1);
+// String ->
+String src2 = "2016/04/24";
+LocalDate dest2 = LocalDate.from(formatter.parse(src2));
+LocalDate dest3 = LocalDate.parse(src2, formatter);
 ```
 
 ## Reference
