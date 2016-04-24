@@ -40,13 +40,11 @@ public class SampleController {
 		model.addAttribute("samples", samples);
 ```
 
-順序が保証されるクラスの実装である`ModelMap`を使用してもよい。  
+* 順序が保証されるクラスの実装である`ModelMap`を使用してもよい。  
 
 #### Request Parameter
 
 `@RequestParam`を付与することで、リクエストパラメータを取得することができる。  
-名前が同じであればアノテーション引数は省略可能。  
-属性`required`で必須かどうかを設定する。  
 
 ```java
 	// URL が /detail?id=1&name=sample でクライアントからリクエスト
@@ -56,6 +54,9 @@ public class SampleController {
 			@RequestParam(value = "name", required = false) sampleName,
 			Model model) {
 ```
+
+* 名前が同じであればアノテーション引数は省略可能  
+* 属性`required`で必須かどうかを設定  
 
 #### Other Parameters
 
@@ -102,8 +103,10 @@ public class SampleController {
 public class AsReportController {
 ```
 
+* `name`だけでなく`type`でクラスを指定することも可能
+* リクエストハンドラメソッド内で、`Model#addAttribute(String, Object)`でオブジェクトを設定しセッションに反映
+
 処理が完了したときや開始するときなど、`SessionStatus#setComplete()`でセッションのデータを破棄させることができる。  
-レスポンス後に処理されるため、このメソッド前後でセッションに新たなデータを格納しても、破棄されて無効になってしまうため注意が必要。  
 
 ```java
 	@RequestMapping(value = "search/clear", method = RequestMethod.GET)
@@ -112,6 +115,8 @@ public class AsReportController {
 		return "redirect:/samples";
 	}
 ```
+
+* レスポンス後に処理されるため、このメソッド前後でセッションに新たなデータを格納しても、破棄されて無効になってしまうため注意  
 
 #### Forward
 
@@ -130,7 +135,6 @@ public class AsReportController {
 
 戻り値に`redirect:`を付与した URL 文字列を指定することで、指定した URL にリダイレクトすることができる。  
 `RedirectAttributes`を使用して、Spring バージョン`3.1` から導入された Flash Scope でリダイレクト先にパラメータを指定することができる。  
-外部の URL を直接指定することも可能。  
 
 ```java
 	@RequestMapping(value = "create", method = RequestMethod.POST)
@@ -143,6 +147,8 @@ public class AsReportController {
 		return "redirect:/samples/detail?id=" + sample.getId();
 	}
 ```
+
+* 外部の URL を直接指定することも可能  
 
 ### Rest Controller
 
@@ -169,8 +175,6 @@ public class SampleForm {
 #### Validations
 
 フォームへの入力値の妥当性を検証する場合は、検証用のアノテーションを付与する。  
-`groups`属性を指定することで、検証する対象をグループで限定することができる。  
-`@Valid`を付与することで、入れ子になったオブジェクトを検証することが可能。  
 
 ```java
 public class SampleForm {
@@ -186,6 +190,9 @@ public class SampleForm {
 	@Valid
 	List<AnotherSampleForm> anotherSamples;
 ```
+
+* `groups`属性を指定することで、検証する対象をグループで限定することが可能  
+* `@Valid`を付与することで、入れ子になったオブジェクトを検証することが可能  
 
 指定可能なアノテーションは、以下のようなものがある。  
 
@@ -311,8 +318,6 @@ public class WebMvcConfig extends WebMvcConfigurerAdapter {
 
 例外が発生した場合の挙動をハンドリングする際は、`@ExceptionHandler`を付与したメソッドを定義する。  
 コントローラごとに定義するとそれぞれ遷移先が変更できるようになる。  
-`@ResponseStatus`でレスポンスのステータスが指定できる。  
-`RedirectView`を戻り値としてリダイレクト先を指定する。  
 
 ```java
 	// データなし、サンプルとして TERASOLUNA の例外を使用
@@ -339,6 +344,9 @@ public class WebMvcConfig extends WebMvcConfigurerAdapter {
 		return redirectView;
 	}
 ```
+
+* `@ResponseStatus`でレスポンスのステータスが指定可能  
+* `RedirectView`を戻り値としてリダイレクト先を指定  
 
 ## Reference
 
