@@ -4,7 +4,9 @@
 
 ### Linux
 
-#### cd - ディレクトリを移動
+#### Directory
+
+##### cd - ディレクトリを移動
 
 ```
 $ cd sample
@@ -13,13 +15,13 @@ $ cd ./sample
 
 * 上の階層への移動は`cd ../..`などを指定
 
-#### pwd - 現在のディレクトリを確認
+##### pwd - 現在のディレクトリを確認
 
 ```
 $ pwd [options]
 ```
 
-#### ls - ファイルやディレクトリの情報を表示
+##### ls - ファイルやディレクトリの情報を表示
 
 ```
 $ ls
@@ -30,18 +32,75 @@ $ ls
 * `ls -l` 詳細を表示
     * `ll` エイリアスで指定可能、`ls -l`と同等
 
-#### echo - 与えられた文字列を表示
+##### mkdir - ディレクトリを作成
 
 ```
-$ echo "Sample"
+$ mkdir sample
 ```
 
-* `echo -e "Name\t: hoge"` エスケープ・コードを使用可能
-    * `\n` 改行 LF
-    * `\r` 改行 CR
-    * `\t` 水平タブ
+* `mkdir -p sample/sub` 指定したサブディレクトリごと作成
+* `mkdir -m 755` 指定したパーミッションでディレクトリを作成
 
-#### cut - 文字列を切り取る
+##### rmdir - ディレクトリを削除
+
+```
+$ rmdir sample
+```
+
+#### File
+
+##### rm - ファイルを削除
+
+```
+$ rm sample.txt
+```
+
+* `rm -f sample.csv` ファイルが存在しなくてもエラーにしない
+
+##### mv - ファイルやディレクトリを移動
+
+```
+$ mv source.txt dest
+$ mv source ./dest
+```
+
+* `mv source.txt dest.txt` ファイル名が指定された場合は名前を変更
+
+##### find - ディレクトリ内のファイルを検索
+
+```
+$ find sample.txt
+```
+
+##### touch - 空ファイルを作成および更新日時を変更
+
+```
+$ touch sample.txt
+```
+
+* 既存のファイルを指定すると、更新日時を変更できる
+
+##### cat - ファイルの中身を表示
+
+```
+$ cat sample.txt
+```
+
+* `tail -n sample.txt` 行番号を表示
+
+##### tail - ファイルの末尾を表示
+
+```
+$ tail sample.log
+```
+
+* デフォルトは10行
+* `tail -n 20` 末尾から指定した行数を表示
+* `tail -f` ファイルの内容を監視し表示を更新
+
+#### Text
+
+##### cut - 文字列を切り取る
 
 ```
 $ echo "sample_text" | cut -c 1-8
@@ -52,53 +111,9 @@ $ echo "sample_text" | cut -c 1-8
     * `2` ２文字目を切り取る（位置指定）
     * `1-8` １～８文字を切り取る（範囲指定）
 
-#### mkdir - ディレクトリを作成
+#### Permission
 
-```
-$ mkdir sample
-```
-
-* `mkdir -p sample/sub` 指定したサブディレクトリごと作成
-* `mkdir -m 755` 指定したパーミッションでディレクトリを作成
-
-#### rmdir - ディレクトリを削除
-
-```
-$ rmdir sample
-```
-
-#### touch - 空ファイルを作成および更新日時を変更
-
-```
-$ touch sample.txt
-```
-
-* 既存のファイルを指定すると、更新日時を変更できる
-
-#### rm - ファイルを削除
-
-```
-$ rm sample.txt
-```
-
-* `rm -f sample.csv` ファイルが存在しなくてもエラーにしない
-
-#### mv - ファイルやディレクトリを移動
-
-```
-$ mv source.txt dest
-$ mv source ./dest
-```
-
-* `mv source.txt dest.txt` ファイル名が指定された場合は名前を変更
-
-#### find - ディレクトリ内のファイルを検索
-
-```
-$ find sample.txt
-```
-
-#### chmod - パーミッションを変更
+##### chmod - パーミッションを変更
 
 ```
 $ chmod +x *.sh
@@ -107,25 +122,52 @@ $ chmod 755 sample.csv
 
 * 記号または数値（8進数）でモードを指定
 
-#### cat - ファイルの中身を表示
+#### User and Group
+
+##### su - ユーザを切替
 
 ```
-$ cat sample.txt
+$ su
 ```
 
-* `tail -n sample.txt` 行番号を表示
+* `su user` ログインするユーザを指定
+* `su -` ログイン・シェルを使用してユーザを切り替え（ルート権限を保持するスーパーユーザ）
 
-#### tail - ファイルの末尾を表示
+#### Network
+
+#### ssh - SSH(Secure Shell)プロトコルで通信を暗号化して接続
 
 ```
-$ tail sample.log
+$ ssh 1.0.0.999
 ```
 
-* デフォルトは10行
-* `tail -n 20` 末尾から指定した行数を表示
-* `tail -f` ファイルの内容を監視し表示を更新
+* `ssh -p 99999 1.0.0.999` ポート番号を指定
+* `ssh -l sample 1.0.0.999` ログインするユーザ名を指定
+    * `ssh sample@1.0.0.999` ホスト名に指定可能
+* `ssh -i ~/.ssh/id_rsa 1.0.0.999` 秘密鍵ファイルを指定
 
-#### vi - テキストファイルを編集
+#### System
+
+##### sudo - 指定したユーザーでコマンドを実行
+
+```
+$ sudo cd /sample
+```
+
+* `sudo -s ssh 1.0.0.999` 環境変数 SHELL で指定されたシェルを実行
+
+##### export - 環境変数を定義
+
+```
+$ export VAL="Sample"
+```
+
+* `export -p` エクスポートされている環境変数のリストを表示
+* `export -n VAL` 指定した環境変数を削除
+
+#### Application
+
+##### vi - テキストファイルを編集
 
 ```
 $ vi sample.txt
@@ -149,50 +191,13 @@ $ vi sample.txt
     * `:wq` ファイルを保存して終了
 * [Esc] でコマンドモードに切り替え
 
-#### export - 環境変数を定義
-
-```
-$ export VAL="Sample"
-```
-
-* `export -p` エクスポートされている環境変数のリストを表示
-* `export -n VAL` 指定した環境変数を削除
-
-#### sudo - 指定したユーザーでコマンドを実行
-
-```
-$ sudo cd /sample
-```
-
-* `sudo -s ssh 1.0.0.999` 環境変数 SHELL で指定されたシェルを実行
-
-#### sh - シェルスクリプトを実行
+##### sh - シェルスクリプトを実行
 
 ```
 $ sh sample.sh
 ```
 
-#### su - ユーザを切替
-
-```
-$ su
-```
-
-* `su user` ログインするユーザを指定
-* `su -` ログイン・シェルを使用してユーザを切り替え（ルート権限を保持するスーパーユーザ）
-
-#### ssh - SSH(Secure Shell)プロトコルで通信を暗号化して接続
-
-```
-$ ssh 1.0.0.999
-```
-
-* `ssh -p 99999 1.0.0.999` ポート番号を指定
-* `ssh -l sample 1.0.0.999` ログインするユーザ名を指定
-    * `ssh sample@1.0.0.999` ホスト名に指定可能
-* `ssh -i ~/.ssh/id_rsa 1.0.0.999` 秘密鍵ファイルを指定
-
-#### yum - パッケージを取得してコマンドを実行
+##### yum - パッケージを取得してコマンドを実行
 
 ```
 $ yum install sample.rpm
@@ -206,6 +211,19 @@ $ yum install sample.rpm
     * `yum remove sample.rpm` パッケージをアンインストール
     * `yum reinstall sample.rpm` パッケージを再インストール
     * `yum info sample.rpm` パッケージの情報を表示
+
+#### Others
+
+##### echo - 与えられた文字列を表示
+
+```
+$ echo "Sample"
+```
+
+* `echo -e "Name\t: hoge"` エスケープ・コードを使用可能
+    * `\n` 改行 LF
+    * `\r` 改行 CR
+    * `\t` 水平タブ
 
 ### Shell Script
 
