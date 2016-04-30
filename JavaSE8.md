@@ -8,6 +8,8 @@ Java SE のバージョン 8 の新機能。
 
 ### Lambda
 
+#### Lambda Statement - ラムダ式
+
 メソッド引数に処理をそのまま渡す、JavaScript のような記述ができる。  
 コレクションのソート処理の例。  
 
@@ -37,7 +39,7 @@ sample.doSomething(str -> {
 
 * `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
 
-#### Method Reference
+#### Method Reference - メソッド参照
 
 ラムダ式にクラスや変数のメソッド名をそのまま指定した記述ができる。  
 
@@ -56,7 +58,7 @@ names.stream().map(Person::new);
 
 #### Example
 
-for 文
+for 文 `#forEach(Consumer<T>)`
 
 ```java
 List<String> languages = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
@@ -113,7 +115,7 @@ long count = list.stream()
 
 #### Example
 
-型変換  
+型変換 `#map(Function<T,R>)`  
 
 ```java
 // Sample -> SampleCsv
@@ -123,7 +125,7 @@ List<SampleCsv> csvDatas = samples.stream()
 		.collect(Collectors.toList());
 ```
 
-フィルタリング  
+フィルタリング `#filter(Predicate<T>)`  
 
 ```java
 dto.getAnotherSample.stream()
@@ -174,20 +176,20 @@ LocalDate lastYearsDay = LocalDate.now()
 |`java.time.OffsetDateTime`|オフセット（時差）を有する日時|2016-04-24T15:29:18.394+09:00|
 
 * 基本的に従来の日付`Date`や`Calendar`などとは別の API であり直接の互換性はない
-    * `java.time.format.DateTimeFormatter` フォーマッターを使用することで日付および時刻の文字列出力や解析を行う
-    * `java.time.Instance` インスタンスを経由することで、従来の`Date`と相互変換が可能
-    * `java.time.ZoneId` タイムゾーン（Asia/Tokyoなど）を特定する ID
-        * `ZoneId.systemDefault()`でシステムデフォルトのゾーンIDを取得
+* `java.time.format.DateTimeFormatter` フォーマッターを使用することで日付および時刻の文字列出力や解析を行う
+* `java.time.Instance` インスタンスを経由することで、従来の`Date`と相互変換が可能
+* `java.time.ZoneId` タイムゾーン（Asia/Tokyoなど）を特定する ID
+    * `ZoneId.systemDefault()`でシステムデフォルトのゾーンIDを取得
 
 #### Example
 
-現在の日付を取得（`#now()`）
+現在の日付を取得 `#now()`  
 
 ```java
 LocalDate today = LocalDate.now();
 ```
 
-従来の日付との相互変換（`#from(TemporalAccessor temporal)`など）
+従来の日付との相互変換 `#from(TemporalAccessor)` `#ofInstance(TemporalAccessor)`  
 
 ```java
 Date src = Calendar.getInstance().getTime();
@@ -226,7 +228,7 @@ LocalDateTime src2 = LocalDateTime.now();
 LocalDate dest2 = src2.toLocalDate();
 ```
 
-フォーマットされた文字列との相互変換（`#format(String)`や`#parse(String, DateTimeFormatter)`など）
+フォーマットされた文字列との相互変換 `#format(String)` `#parse(String, DateTimeFormatter)`  
 
 ```java
 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
