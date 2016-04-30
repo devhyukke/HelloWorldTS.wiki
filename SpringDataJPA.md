@@ -133,7 +133,7 @@ public class SampleService {
 	private SampleRepository repository;
 ```
 
-##### Select
+#### Select
 
 １件を検索する際は、`#findOne(ID)`を実行する。  
 
@@ -161,7 +161,7 @@ public class SampleService {
 	}
 ```
 
-##### Insert or Update
+#### Insert or Update
 
 登録または更新する際は、`#save(T)`または`#saveAndFlush(T)`を実行する。  
 
@@ -181,7 +181,7 @@ public class SampleService {
 * `#save(T)` 永続化する操作を`EntityManager`に蓄積するのみ
 * `#saveAndFlush(T)` 上記と同様に蓄積した後、永続層（Database）に反映するまで実施  
 
-##### Delete
+#### Delete
 
 削除する際は、`#delete(ID)`または`#delete(T)`を実行する。  
 
@@ -222,6 +222,14 @@ public interface SampleRepository extends JpaRepository<Sample, Integer> {
 	// select count(*) ... where SAMPLE_NAME = ?
 	Long countBySampleName(String sampleName);
 ```
+
+* エンティティクラス内で入れ子になっているフィールドを指定する場合は、フィールド名を前に付与
+
+    ```java
+	// ... where ANOTHER_SAMPLE.SAMPLE_ID = ?
+	// Entity: Sample#anotherSample -> AnotherSample#sampleId
+	List<Sample> findByAnotherSampleSampleId(Integer sampleId);
+    ```
 
 #### Find by Query Annotation
 
@@ -265,6 +273,12 @@ public class SampleSpecs {
 		};
 	}
 }
+```
+
+リポジトリに`JpaSpecificationExecutor<T>`を継承させる。  
+
+```java
+public SampleRepository extends JpaRepository<Sample, Integer>, JpaSpecificationExecutor<Sample> {
 ```
 
 生成した`Specification`を引数に検索を実行する。  
