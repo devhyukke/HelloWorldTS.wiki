@@ -130,6 +130,28 @@ List<SampleCsv> csvDatas = samples.stream()
 ```java
 dto.getAnotherSample.stream()
 		.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
+		.forEach(another -> repository.save(another));
+```
+
+最初の１つ実行 `#findFirst()`
+
+```java
+List<Sample> samples = this.repository.findBySampleName(sampleName);
+samples.stream()
+		.filter(sample -> SampleType.TYPE_A == sample.getSampleType())
+		.findFirst()
+		.ifPresent(sample -> registerHistory(sample));
+```
+
+どれか１つに合致するかどうか `#anyMatch(Predicate)`
+
+```java
+String name = "Sample Name";
+if (samples.stream()
+			.filter(sample -> StringUtils.isNotEmpty(sample.getSampleName()))
+			.anyMatch(sample -> sample.getSampleName().equals(name))) {
+		// Do something...
+}
 ```
 
 ### Optional
