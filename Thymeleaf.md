@@ -24,29 +24,12 @@ HTML に Thymeleaf のレイアウトを指定する。
   <title>Sample</title>
 ```
 
-#### Thymeleaf Layout Dialect
+#### Layout Dialect
 
-ベースとなるテンプレートページに、各コンテンツページを組み込んで生成することができる。  
-コンテンツページに`layout:decorator`を指定する。  
-全体的に読み込むスタイルシートやスクリプトファイルは、個別に指定する必要はなくなる。  
+##### Template Decorator
 
-```html
-<!DOCTYPE html>
-<html lang="ja"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
-      layout:decorator="layout">
-<head>
-  <title>サンプル検索</title>
-</head>
-<body>
-  <div layout:fragment="content">
-    <!-- XXX Something Contents... -->
-```
-
-ベースとするテンプレートページの例は以下の通り。  
-`layout:title-pattern="$CONTENT_TITLE"`を指定することで、各コンテンツのタイトルを反映することができる。  
-テンプレートページに指定した`layout:fragment="content"`の箇所に、各コンテンツページの同属性の箇所が埋め込まれる形になる。  
+ベースとなるテンプレートページは Decorator と呼ばれる。  
+テンプレートページの例は以下の通り。  
 
 ```html
 <!DOCTYPE html>
@@ -79,6 +62,49 @@ HTML に Thymeleaf のレイアウトを指定する。
 
 </body>
 </html>
+```
+
+* テンプレートページに指定した`layout:fragment="content"`の箇所に、各コンテンツページの同属性の箇所が埋め込まれる  
+* `layout:title-pattern="$CONTENT_TITLE"` 各コンテンツのタイトルを反映することが可能  
+
+##### Template Fragment
+
+テンプレートページに対して、各コンテンツページは Fragment と呼ばれる。  
+コンテンツページには、`layout:decorator`でテンプレートページを指定する。  
+コンテンツページ内の主要部分を置き換えるようにした例は以下の通り。  
+
+```html
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+      layout:decorator="layout">
+<head>
+  <title>サンプル検索</title>
+</head>
+<body>
+  <div layout:fragment="content">
+    <!-- XXX Something Contents... -->
+```
+
+* `html`の属性において、 Decorator がページ全体に適用されるように指定
+* 全体的に読み込むスタイルシートやスクリプトファイルは、個別の指定は不要  
+* コンテンツページに指定した`layout:fragment`が、テンプレートページの同属性の箇所に置き換わる
+
+スクリプトの読み込みを置き換えるようにした例は以下の通り。  
+
+```html
+  <!-- Decorator -->
+  <div layout:fragment="contentScripts" th:remove="tag"></div>
+</body>
+```
+
+```html
+  <!-- Fragment -->
+  <div layout:fragment="contentScripts">
+    <script th:src="@{/js/xxxx.js}"></script>
+  </div>
+</body>
 ```
 
 #### Standard Expression Syntax
