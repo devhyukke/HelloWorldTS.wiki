@@ -99,11 +99,13 @@ $ tail sample.log
 * `tail -n 20` 末尾から指定した行数を表示
 * `tail -f` ファイルの内容を監視し表示を更新
 
-##### script - 標準入出力を書き出し
+##### script - 標準入出力を記録
 
 ```
 $ script sysout.txt
 ```
+
+* `exit` 記録を終了
 
 ##### tar - TAR 形式で圧縮
 
