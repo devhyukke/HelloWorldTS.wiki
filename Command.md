@@ -99,6 +99,21 @@ $ tail sample.log
 * `tail -n 20` 末尾から指定した行数を表示
 * `tail -f` ファイルの内容を監視し表示を更新
 
+##### script - 標準入出力を書き出し
+
+```
+$ script sysout.txt
+```
+
+##### tar - TAR 形式で圧縮
+
+```
+$ tar zcvf /sample/data/something.tar.gz *.txt
+```
+
+* `zcvf` TAR 形式で GZip 圧縮
+* `xfvz` TAR 形式で GZip 解凍
+
 #### Text
 
 ##### cut - 文字列を切り取る
@@ -297,6 +312,22 @@ ret=$?
 * `return`に指定した値を、標準出力で関数の結果として返却
     * シェルスクリプトには戻り値という概念はない
     * `return`を指定することで関数の終了ステータスになるが、一般的な関数の戻り値ではない
+
+#### Sub Shell
+
+`( )`でくくると、親と切り離された子のシェルとして実行が可能になる。  
+
+```sh
+( cd /sample; sh sample.sh )
+```
+
+##### Example
+
+相対パスで圧縮
+
+```sh
+( cd /sample/data; tar zcvf /sample/data/something.tar.gz *.txt )
+```
 
 ## Reference
 
