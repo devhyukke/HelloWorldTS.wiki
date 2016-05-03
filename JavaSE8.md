@@ -58,7 +58,9 @@ names.stream().map(Person::new);
 
 #### Example
 
-for 文 `#forEach(Consumer<T>)`
+##### forEach - 繰り返し処理
+
+`#forEach(Consumer<T>)`
 
 ```java
 List<String> languages = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
@@ -115,7 +117,9 @@ long count = list.stream()
 
 #### Example
 
-型変換 `#map(Function<T,R>)`  
+##### map - 型変換
+
+`#map(Function<T,R>)`  
 
 ```java
 // Sample -> SampleCsv
@@ -125,7 +129,9 @@ List<SampleCsv> csvDatas = samples.stream()
 		.collect(Collectors.toList());
 ```
 
-フィルタリング `#filter(Predicate<T>)`  
+##### filter - 絞り込み
+
+`#filter(Predicate<T>)`  
 
 ```java
 dto.getAnotherSample.stream()
@@ -133,7 +139,9 @@ dto.getAnotherSample.stream()
 		.forEach(another -> repository.save(another));
 ```
 
-最初の１つ実行 `#findFirst()`
+##### find* - 検索
+
+`#findFirst()` 最初の１つ実行  
 
 ```java
 List<Sample> samples = this.repository.findBySampleName(sampleName);
@@ -143,7 +151,9 @@ samples.stream()
 		.ifPresent(sample -> registerHistory(sample));
 ```
 
-どれか１つに合致するかどうか `#anyMatch(Predicate)`
+##### *Match - 合致するかどうか
+
+`#anyMatch(Predicate)` どれか１つに合致するかどうか  
 
 ```java
 String name = "Sample Name";
@@ -179,7 +189,7 @@ Optional.ofNullable(sample.getName())
         ifPresent(name -> System.out.println(name));
 ```
 
-### Date and Time
+### Java Time
 
 新設された API で日付を処理する。  
 従来の日付との互換が面倒だが、日付の計算がしやすい。  
@@ -205,13 +215,18 @@ LocalDate lastYearsDay = LocalDate.now()
 
 #### Example
 
-現在の日付を取得 `#now()`  
+##### 現在の日付を取得
+
+`#now()`  
 
 ```java
 LocalDate today = LocalDate.now();
 ```
 
-従来の日付との相互変換 `#from(TemporalAccessor)` `#ofInstance(TemporalAccessor)`  
+##### 従来の日付との相互変換
+
+`#from(TemporalAccessor)`  
+`#ofInstance(TemporalAccessor)`  
 
 ```java
 Date src = Calendar.getInstance().getTime();
@@ -239,7 +254,10 @@ Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
 Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDate from TemporalAccessor: 2016-04-24T07:24:39.014Z of type java.time.Instant
     ```
 
-新設された日付同士の相互変換
+##### 新設された日付同士の相互変換
+
+`#atStartOfDay()` 時刻 0:00:00 を追加した`LocalDateTime`  
+`#toLocalDate()` `#toLocalTime()`  
 
 ```java
 // java.time.LocalDate -> java.time.LocalDateTime
@@ -250,7 +268,10 @@ LocalDateTime src2 = LocalDateTime.now();
 LocalDate dest2 = src2.toLocalDate();
 ```
 
-フォーマットされた文字列との相互変換 `#format(String)` `#parse(String, DateTimeFormatter)`  
+##### フォーマットされた文字列との相互変換
+
+`#format(String)`  
+`#parse(String, DateTimeFormatter)`  
 
 ```java
 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
@@ -262,6 +283,46 @@ String dest1 = formatter.format(src1);
 String src2 = "2016/04/24";
 LocalDate dest2 = LocalDate.from(formatter.parse(src2));
 LocalDate dest3 = LocalDate.parse(src2, formatter);
+```
+
+##### 日付の基本計算
+
+`#plus*(long)` 指定された値を加算  
+`#minus*(long)` 指定された値を減算  
+`#with*(long)` 指定された値で変更  
+
+```java
+// java.time.LocalDate
+final LocalDate localDate = LocalDate.now();
+final LocalDate plusLocalDate = localDate.plusYears(1L)
+        .plusMonths(2L)
+        .plusDays(3L);
+final LocalDate minusLocalDate = localDate.plusYears(1L)
+        .minusMonths(2L)
+        .minusDays(3L);
+final LocalDate withLocalDate = localDate.withYear(2015)
+        .withMonth(1)
+        .withDayOfMonth(2);
+// java.time.LocalDateTime
+final LocalDateTime localDateTime = LocalDateTime.now();
+final LocalDateTime plusLocalDateTime = localDateTime.plusYears(1L)
+        .plusMonths(2L)
+        .plusDays(3L)
+        .plusHours(4L)
+        .plusMinutes(5L)
+        .plusSeconds(6L);
+final LocalDateTime minusLocalDateTime = localDateTime.plusYears(1L)
+        .minusMonths(2L)
+        .minusDays(3L)
+        .minusHours(4L)
+        .minusMinutes(5L)
+        .minusSeconds(6L);
+final LocalDateTime withLocalDateTime = localDateTime.withYear(2015)
+        .withMonth(2)
+        .withDayOfMonth(3)
+        .withHour(4)
+        .withMinute(5)
+        .withSecond(6);
 ```
 
 ## Reference
