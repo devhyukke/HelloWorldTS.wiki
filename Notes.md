@@ -6,7 +6,9 @@
 
 ## Topic
 
-### Java
+### Development
+
+#### Java
 
 Enum の判定は、`#equals(Enum)`より`==`を使用した方がいい。  
 
@@ -16,6 +18,18 @@ Enum の判定は、`#equals(Enum)`より`==`を使用した方がいい。
     * たとえば`SampleEnum.ENUM1.equals(enumVal)`で`enumVal`が`null`だった場合、例外ではなく`false`になってしまう
 * 参考
     * [enum の比較は安心して == を使ってください](http://etc9.hatenablog.com/entry/2013/10/03/092927)
+
+### Environment
+
+#### Application Server Dependency
+
+クラスタ構成（AP サーバ複数台とロードバランサの構成など）の環境において、アクセスされたリクエスト処理で、セッションのオブジェクトが上手く生成されない可能性がある。  
+
+* 対象のクラスに`Serializable`が付与されていないことで発生する
+* セッションに格納するシリアライズ可能なオブジェクトが、複数のサーバのインスタンス間でレプリケート（セッションを複製）されるが、シリアライズ可能でないとその対象外になってしまう  
+* 参考
+    * [セッション レプリケーション - Web Server 管理ガイド Oracle](https://docs.oracle.com/cd/E19146-01/820-0875/gehie/index.html)
+    * [クラスタ環境とセッションとSerializableの関係](http://javawock.blog.shinobi.jp/java/%E3%82%AF%E3%83%A9%E3%82%B9%E3%82%BF%E7%92%B0%E5%A2%83%E3%81%A8%E3%82%BB%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%A8serializable%E3%81%AE%E9%96%A2%E4%BF%82)
 
 ## Reference
 
