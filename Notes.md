@@ -44,3 +44,4 @@
 ## Reference
 
 * [モダンなWebプロジェクトにおけるベストプラクティス](http://postd.cc/best-practices-in-modern-web-projects/)
+* [プログラマーのためのネーミング辞書 | codic](https://codic.jp/)
