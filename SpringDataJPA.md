@@ -110,6 +110,26 @@ public class AnotherSample {
 * `joinColumns` 所有者側（このフィールドを定義している側）エンティティのカラムを指定  
 * `inverseJoinColumns` 被所有者側エンティティのカラムを指定  
 
+#### Listener
+
+`@EntityListeners`を付与することで、エンティティの処理に対するコールバックを実装できる。  
+
+```java
+@Configurable
+public class SampleListener {
+    @PrePersist
+    public void doSomething() {
+        // Do something... before persist entity
+    }
+}
+```
+
+```java
+@EntityListeners(SampleListener.class)
+@Entity
+public class Sample {
+```
+
 ### Repository
 
 `@Repository`を付与し、`JpaRepository`をエンティティと`ID`をパラメータとして継承したインタフェースを作成する。  
@@ -382,7 +402,15 @@ public SampleRepository extends JpaRepository<Sample, Integer>, JpaSpecification
 	}
 ```
 
-* Spring Security を介してログインユーザを取得することも可能  
+* Spring Security を介してログインユーザを取得することも可能
+* `org.springframework.data.jpa.domain.support.AuditingEntityListener`を`@EntityListeners`に登録することでも指定可能  
+
+    ```java
+// Framework set create and update user
+@EntityListeners(AuditingEntityListener.class)
+@Entity
+public class Sample {
+    ```
 
 同様に作成日や更新日は、`DateTimeProvider`を実装することで横断的に挿入することができる。  
 
