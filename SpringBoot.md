@@ -91,3 +91,4 @@ public class SampleController {
 * [Spring Boot 使い方メモ](http://qiita.com/opengl-8080/items/05d9490d6f0544e2351a)
 * [Spring Boot Reference Guide](http://docs.spring.io/spring-boot/docs/current-SNAPSHOT/reference/htmlsingle/)
 * [SpringBootとGradleでHelloWorld](http://qiita.com/toruuetani/items/290d22a42c33c73831da)
+* [SpringBoot(with Thymeleaf)](http://qiita.com/uzresk/items/31a4585f7828c4a9334f)
