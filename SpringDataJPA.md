@@ -2,7 +2,7 @@
 
 ## Description
 
-Java による永続化に関する仕様である JPA (Java Persistence API) をサポートした O/R マッピングフレームワークのこと。
+Java による永続化に関する仕様である JPA (Java Persistence API) をサポートした O/R マッピングフレームワーク。
 
 ## Usage
 
