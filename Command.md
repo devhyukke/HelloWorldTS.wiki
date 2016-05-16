@@ -140,6 +140,12 @@ $ chmod 755 sample.csv
 
 * 記号または数値（8進数）でモードを指定
 
+##### chown - 所有者を変更
+
+```
+$ chown smpsys sample.csv
+```
+
 #### User and Group
 
 ##### su - ユーザを切替
