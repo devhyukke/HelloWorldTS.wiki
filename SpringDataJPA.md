@@ -309,6 +309,22 @@ public SampleRepository extends JpaRepository<Sample, Integer>, JpaSpecification
 
 ```
 
+##### Criteria Builder
+
+検索条件の仕様（ SQL における WHERE や IN などの句に該当）を組み立てる際は、`javax.persistence.criteria.CriteriaBuilder`を使用する。  
+
+|メソッド|該当する句|使用例|
+|---|---|---|
+|`#and(Predicate...)`|`COL_A AND ...`|`cb.and(preA)`|
+|`#or(Predicate...)`|`COL_A OR ...`|`cb.or(preA)`|
+|`#like(Expression, String)`|`COL_A LIKE ?`||
+|`#equal(Expression, Object)`|`COL_A = ?`|`cb.equal(entity.get("id"), "SAMPLE01")`|
+|`#in(Expression)`  `#value(Object)`|`COL_A IN (?)`|`cb.in(entity.get("type")).value(list)`|
+|`#greaterThanOrEqualTo(Expression, Object)`|`COL_A >= ?`|`cb.greaterThanOrEqualTo(entity.get("amount"), Long.valueOf(1000L))`|
+|`#isNull(Expression)`|`COL_A IS NULL`|`cb.isNull(entity.get("id"))`|
+|`#isTrue(Expression)`|`COL_A IS TRUE`|`cb.isTrue(entity.get("deleted"))`|
+|`#nullIf(Expression, Object)`|||
+
 ##### Pageable
 
 検索時の件数を制限し、ページングを実装するには、`Pageable`を使用する。  
