@@ -29,6 +29,17 @@
 
 ### Environment
 
+#### Eclipse
+
+##### 起動構成ファイルの生成
+
+起動するクラスや引数を事前に定義した起動構成ファイル（*.launch）を生成して保存しておくことができる。  
+Eclipse のメニューから以下を選択して実行する。  
+
+         Menu - Run > Run Configurations... 
+    Side menu - Java Application > XXXXApplication 
+      Content - Common tab > Save as > Check [Shared file] > Apply
+
 #### Application Server Dependency
 
 ##### シリアライズ可能ではないセッションオブジェクト
