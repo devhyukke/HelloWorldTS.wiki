@@ -8,20 +8,22 @@ XML, XHTML, HTMLを使用したテンプレートを変換する Java のテン�
 
 ### HTML
 
-#### Basic
-
-HTML に Thymeleaf のレイアウトを指定する。  
+Thymeleaf は`th:`を付与した属性を解釈して HTML を生成する。  
+`html`要素に対して、記述した`th:`を Thymeleaf に解釈させるための名前空間を指定し、HTML を生成する。  
 
 ```html
 <!DOCTYPE html>
-<html lang="ja"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="utf-8"/>
   <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Sample</title>
+</head>
+<body>
+  <div>
+    <span th:text="Something text">Override text</span>
+  </div>
 ```
 
 #### Layout Dialect
@@ -29,6 +31,7 @@ HTML に Thymeleaf のレイアウトを指定する。
 ##### Template Decorator
 
 ベースとなるテンプレートページは Decorator と呼ばれる。  
+名前空間（xmlns）にレイアウトを指定する、  
 テンプレートページの例は以下の通り。  
 
 ```html
@@ -70,7 +73,7 @@ HTML に Thymeleaf のレイアウトを指定する。
 ##### Template Fragment
 
 テンプレートページに対して、各コンテンツページは Fragment と呼ばれる。  
-コンテンツページには、`layout:decorator`でテンプレートページを指定する。  
+コンテンツページには、テンプレートページと同様に名前空間にレイアウトを指定し、`layout:decorator`でテンプレートページを指定する。  
 コンテンツページ内の主要部分を置き換えるようにした例は以下の通り。  
 
 ```html
