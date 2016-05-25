@@ -32,6 +32,12 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' (
 C:\> sqlldr username/password control=sample.ctl log=sample.log skip=1 errors=10000000 direct=y
 ```
 
+* `username/password@//ip:port/connection-string` 左記の順で接続情報を指定（`@`以降はローカル環境であれば省略可）
+    * ユーザ名
+    * パスワード
+    * IP アドレス
+    * ポート
+    * 接続文字列
 * `control` 制御ファイルパスおよびファイル名
 * `log` ログファイルパスおよびファイル名
 * `skip` テキストデータの先頭から読み飛ばす行数
