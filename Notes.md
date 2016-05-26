@@ -31,6 +31,48 @@
 
 #### Eclipse
 
+##### よく施す設定
+
+テキストファイル・エンコーディング
+
+    General > Workspace - Text file encoding
+
+* `Other: UTF-8`を選択
+
+インストール済み JRE
+
+    Java > Installed JREs
+
+* JDK がインストールしてあれば、そのパスを設定
+
+コード・スタイル
+
+    Java > Code Style > Clean Up
+    Java > Code Style > Code Templates
+    Java > Code Style > Formatter
+    Java > Code Style > Organize Imports
+
+* インポート可能な XML があれば指定
+* インポート編成には、デフォルトのパッケージに以下を追加
+    * `jp`
+    * `jp.co`
+
+保管アクション
+
+    Java > Editor > Save Actions
+
+* `Platform the selected actions on save`をチェック
+* `Additional actions`をチェック
+* `Configuration`をクリック
+    * `Code organizing` - `Remove trailing whitespace`をチェック
+    * `Unnecessary Code` - `Remove unused imports`をチェック
+
+テキスト修飾
+
+    Team > Git > Label Decorations - Text Decorations
+
+* 変更があった場合にファイル名やフォルダ名の左に付与されるマークを指定
+
 ##### クリーン起動
 
 Eclipse のショートカットを作成し、末尾に`-clean`オプションを付与することで、プラグインのキャッシュやレジストリを削除した上で起動することができる。  
