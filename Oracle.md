@@ -18,6 +18,12 @@ Oracle 社が提供するリレーショナルデータベース管理システ�
 
 #### DML
 
+##### SELECT - レコードを抽出
+
+```sql
+> select SAMPLE_ID, SAMPLE_NAME from SAMPLE where SAMPLE_ID = 1;
+```
+
 ##### INSERT - レコードを挿入
 
 ```sql
@@ -40,7 +46,29 @@ select ANOTHER_SAMPLE_NAME as SAMPLE, ANOTHER_SAMPLE_TYPE as SAMPLE_TYPE from AN
 
 * 複数のテーブルを連結した更新は不可
 
+##### DELETE - レコードを削除
+
+```sql
+> delete from SAMPLE where SAMPLE_ID = 1;
+```
+
 ### Tools
+
+#### SQL*Plus
+
+コマンドラインでデータベースにアクセスできる。  
+以下のコマンドで SQL*Plus を起動する。  
+
+```
+C:\> sqlplus username/password@XE
+```
+
+* `username/password@//ip:port/connection-string` 左記の順で接続情報を指定（`@`以降はローカル環境であれば省略可）
+    * `username` ユーザ名
+    * `password` パスワード
+    * `ip` IP アドレス
+    * `port` ポート
+    * `connection-string` 接続文字列
 
 #### SQL*Loader
 
@@ -60,7 +88,7 @@ FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' (
 )
 ```
 
-コマンドラインから、制御ファイルやオプションを指定して、 SQL*Loaderを起動する。  
+コマンドラインから、制御ファイルやオプションを指定して、 SQL*Loader を起動する。  
 
 ```
 C:\> sqlldr username/password control=sample.ctl log=sample.log skip=1 errors=10000000 direct=y
