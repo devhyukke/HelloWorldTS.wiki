@@ -31,33 +31,59 @@
 
 #### Eclipse
 
+##### 種類
+
+Eclipse には、様々な言語に合わせた統合開発環境が用意されている。  
+
+* 参考 [テックノート](http://javatechnology.net/tool/eclipse-ee-developers/)  
+* ダウンロード [MargeDoc Project](http://mergedoc.osdn.jp/)
+
+###### Eclipse IDE for Java Developers
+
+* Java 開発のための IDE
+* 余計なプラグインが入っていない、最低限必要な機能だけが揃ったプレーンなツール
+* Tomcat などの Web 開発に必要なものを動かす場合は、プラグインを都度入れる必要がある
+
+###### Eclipse IDE for Java EE Developers
+
+* Java EE 開発のための IDE
+* HTML や CSS 、 JavaScript などのWeb 開発で必要な機能があらかじめインストールされている
+
+###### Pleiades
+
+* 英語の Eclipse を日本語化するためのプラグイン
+
+###### Pleiades All in One
+
+* Eclipse に Pleiades プラグインやその他便利なプラグインがセットになったもの
+
 ##### よく施す設定
 
-テキストファイル・エンコーディング
+###### テキストファイル・エンコーディング
 
     General > Workspace - Text file encoding
 
 * `Other: UTF-8`を選択
 
-インストール済み JRE
+###### インストール済み JRE
 
     Java > Installed JREs
 
 * JDK がインストールしてあれば、そのパスを設定
 
-コード・スタイル
+###### コード・スタイル
 
     Java > Code Style > Clean Up
-    Java > Code Style > Code Templates
-    Java > Code Style > Formatter
-    Java > Code Style > Organize Imports
+                      > Code Templates
+                      > Formatter
+                      > Organize Imports
 
 * インポート可能な XML があれば指定
 * インポート編成には、デフォルトのパッケージに以下を追加
     * `jp`
     * `jp.co`
 
-保管アクション
+###### 保管アクション
 
     Java > Editor > Save Actions
 
@@ -67,11 +93,23 @@
     * `Code organizing` - `Remove trailing whitespace`をチェック
     * `Unnecessary Code` - `Remove unused imports`をチェック
 
-テキスト修飾
+###### テキスト修飾
 
     Team > Git > Label Decorations - Text Decorations
 
 * 変更があった場合にファイル名やフォルダ名の左に付与されるマークを指定
+
+###### Web リソース関連のエディタ
+
+Eclipse IDE for Java EE Developer の場合
+
+    Web > CSS Files > Editor
+        > HTML Files > Editor
+
+* `Indent using spaces`をチェック
+* `Indent size`を指定  
+    * HTML は、階層が深く横に広がりやすいため`2`を選択  
+    * CSS は、標準的な設定として`4`を選択  
 
 ##### クリーン起動
 
