@@ -129,6 +129,15 @@ $ echo "sample_text" | cut -c 1-8
     * `2` ２文字目を切り取る（位置指定）
     * `1-8` １～８文字を切り取る（範囲指定）
 
+##### grep - 抽出する
+
+```
+$ grep something sample
+```
+
+* `grep -c something` 文字列`something`が含まれる件数を抽出
+* `grep -v something` 文字列`something`が含まれない行を抽出
+
 #### Permission
 
 ##### chmod - パーミッションを変更
@@ -269,11 +278,11 @@ echo ${var2}
 
 ```sh
 if [ sample==1 ]; then
-    // Do something...
+    # Do something...
 elif [ sample==2 ]; then
-    // Do something...
+    # Do something...
 else 
-    // Do something...
+    # Do something...
 fi
 ```
 
@@ -331,10 +340,20 @@ ret=$?
 
 ##### Example
 
-相対パスで圧縮
+###### 相対パスで圧縮
 
 ```sh
 ( cd /sample/data; tar zcvf /sample/data/something.tar.gz *.txt )
+```
+
+#### Nested Command
+
+バッククォートで囲うと、コマンドの結果を変数に格納することが可能になる。  
+コマンドが入れ子になる場合は、バッククォートを含む式を`$( )`で囲うことで入れ子にすることができる。  
+
+```sh
+result=`ls -l`
+result2=$(`grep -c sample* sample.txt` - `grep -c sample001 sample.txt`)
 ```
 
 ## Reference
