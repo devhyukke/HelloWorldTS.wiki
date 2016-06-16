@@ -158,3 +158,4 @@ URL を指定する際は、リンク URL 式`@{...}`を指定することがで
 * [Tutorial: Using Thymeleaf (ja)](http://www.thymeleaf.org/doc/tutorials/2.1/usingthymeleaf_ja.html)
 * [Tutorial: Thymeleaf + Spring](http://www.thymeleaf.org/doc/tutorials/2.1/thymeleafspring.html)
 * [thymeleaf 2.0.5 API](http://www.thymeleaf.org/apidocs/thymeleaf/2.0.5/index.html)
+* [Thymeleafの機能メモ](http://qiita.com/rubytomato@github/items/ac65c2203d16d1a1bbd7)
