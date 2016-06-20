@@ -93,6 +93,12 @@ Eclipse には、様々な言語に合わせた統合開発環境が用意され
     * `Code organizing` - `Remove trailing whitespace`をチェック
     * `Unnecessary Code` - `Remove unused imports`をチェック
 
+###### エラー/警告
+
+    Java > Compiler > Errors/Warnings
+
+* `serialVersionUID なしのシリアライズ可能クラス`を"警告"に変更
+
 ###### テキスト修飾
 
     Team > Git > Label Decorations - Text Decorations
