@@ -91,7 +91,23 @@ var elements = document.querySelector('.sample*');
 
 ##### Multiple selectors
 
-`selector1, selector2, ..., selectorN`
+###### AND
+
+`selector1 selector2 ... selectorN` 半角スペースで連結
+
+```javascript
+// すべてに合致する要素をすべて取得
+var elements = document.querySelector('div #sample1 .sample2');
+```
+
+```html
+<div id="sample1" class="sample2">
+</div>
+```
+
+###### OR
+
+`selector1, selector2, ..., selectorN` カンマで連結
 
 ```javascript
 // いずれかに合致する要素をすべて取得
