@@ -34,10 +34,10 @@ public class SampleController {
 `Model`に設定した値が`HttpServletRequest`に設定される。  
 
 ```java
-	@RequestMapping(method = RequestMethod.GET)
-	public String show(Model model) {
-		List<Sample> samples = new ArrayList<>();
-		model.addAttribute("samples", samples);
+@RequestMapping(method = RequestMethod.GET)
+public String show(Model model) {
+	List<Sample> samples = new ArrayList<>();
+	model.addAttribute("samples", samples);
 ```
 
 * 順序が保証されるクラスの実装である`ModelMap`を使用してもよい。  
@@ -47,12 +47,12 @@ public class SampleController {
 `@RequestParam`を付与することで、リクエストパラメータを取得することができる。  
 
 ```java
-	// URL が /detail?id=1&name=sample でクライアントからリクエスト
-	@RequestMapping(value = "detail", method = RequestMethod.GET)
-	public String showDetail(
-			@RequestParam id, 
-			@RequestParam(value = "name", required = false) sampleName,
-			Model model) {
+// URL が /detail?id=1&name=sample でクライアントからリクエスト
+@RequestMapping(value = "detail", method = RequestMethod.GET)
+public String showDetail(
+		@RequestParam id, 
+		@RequestParam(value = "name", required = false) sampleName,
+		Model model) {
 ```
 
 * 名前が同じであればアノテーション引数は省略可能  
@@ -66,8 +66,8 @@ public class SampleController {
 
 ```java
 
-	@RequestMapping(value = "index", method = RequestMethod.POST)
-	public String showDetail(HttpServletRequest request, HttpServletResponse response) {
+@RequestMapping(value = "index", method = RequestMethod.POST)
+public String showDetail(HttpServletRequest request, HttpServletResponse response) {
 ```
 
 ##### Http Session
@@ -75,8 +75,19 @@ public class SampleController {
 引数にセッションを指定することができる。  
 
 ```java
-	@RequestMapping(value = "index", method = RequestMethod.POST)
-	public String showDetail(HttpSession session, Model model) {
+@RequestMapping(value = "index", method = RequestMethod.POST)
+public String showDetail(HttpSession session, Model model) {
+```
+
+##### Principal
+
+`@AuthenticationPrincipal`を付与した引数を指定することで、認証情報を取得する。  
+
+```java
+@RequestMapping(method = RequestMethod.GET)
+public String show(
+            @AuthenticationPrincipal LoginUser loginUser, 
+            Model model, SessionStatus status, HttpServletRequest request) {
 ```
 
 #### Model Attribute
