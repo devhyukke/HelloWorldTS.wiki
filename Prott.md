@@ -9,11 +9,15 @@
 
 ### Projects - プロジェクト
 
+![Projects](https://github.com/hyukke/HelloWorldTS/wiki/images/Prott_Projects.PNG)
+
 #### New Project - 新規プロジェクト
 
     [ + 新規プロジェクト] > プロジェクト名を入力 - デバイスを選択 > [新規プロジェクトを作成する]
 
 ### Screens - スクリーン
+
+![Screens](https://github.com/hyukke/HelloWorldTS/wiki/images/Prott_Screens.PNG)
 
 #### Wire frame - ワイヤーフレーム
 
