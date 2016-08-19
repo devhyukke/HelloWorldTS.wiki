@@ -24,9 +24,31 @@ TODO
 
 ## Usage
 
-TODO
+### Component - コンポーネント
 
-### render DOM
+`React#createClass({})`を使用して、コンポーネントを作成する。  
+
+```javascript
+var Sample = React.createClass({
+    render: function() {
+        return (
+            <section id="sample" className="sample">
+                <h1>Sample Page</h1>
+                <p>This is sample page.</p>
+            </section>
+        );
+    }
+});
+```
+
+* 引数にオプションを指定
+    * `#render`メソッドで返却された要素がコンポーネント化
+* HTML の属性は基本的にそのまま記述
+    * 'class'属性は、`className`として記述
+
+### DOM Rendering - DOM の描画
+
+`ReactDOM#render`で DOM を描画する。  
 
 ```javascript
 ReactDOM.render(
@@ -34,6 +56,8 @@ ReactDOM.render(
     document.getElementsByTagName('main')[0]
 );
 ```
+
+* 第一引数にコンポーネントを、第二引数に描画する対象の要素を指定
 
 ## Reference
 
