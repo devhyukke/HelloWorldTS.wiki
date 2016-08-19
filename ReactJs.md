@@ -1,8 +1,10 @@
-# Description
+# React.js
+
+## Description
 
 Facebook が開発し OSS として公開している、 UI パーツを作成するための JavaScript ライブラリ。  
 
-## Feature
+### Feature
 
 * MVC モデルにおける View を担当
 * コンポーネントの組み合わせで実装
@@ -16,15 +18,15 @@ Facebook が開発し OSS として公開している、 UI パーツを作成�
     * 仮想化した DOM に対して一通りの変更を加え、 仮想化前との差分を Real DOM に反映することで、高速で動作するパフォーマンスを実現
 * jQuery と共存可能
 
-# Requirement
+## Requirement
 
 TODO
 
-# Usage
+## Usage
 
 TODO
 
-## render DOM
+### render DOM
 
 ```javascript
 ReactDOM.render(
@@ -33,7 +35,7 @@ ReactDOM.render(
 );
 ```
 
-# Reference
+## Reference
 
 * [チュートリアル｜React](https://facebook.github.io/react/docs/tutorial-ja-JP.html)
 * [5分で理解する React.js - Qiita](http://qiita.com/tomzoh/items/7fabe7cb57dd96425867)
