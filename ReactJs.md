@@ -45,6 +45,15 @@ var Sample = React.createClass({
     * `#render`メソッドで返却された要素がコンポーネント化
 * HTML の属性は基本的にそのまま記述
     * 'class'属性は、`className`として記述
+* 繰り返し描画するようなコンポーネントがある場合に、`key`が付与されていないと差分レンダリングできないため、警告が出力されてしまう
+
+    ```javascript
+return <Todo data={sample} key={sample.id} />;
+    ```
+
+    ```
+Warning: Each child in an array or iterator should have a unique "key" prop. Check the render method of `TodoList`. See https://fb.me/react-warning-keys for more information.
+    ```
 
 ### DOM Rendering - DOM の描画
 
