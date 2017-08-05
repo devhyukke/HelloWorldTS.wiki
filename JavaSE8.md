@@ -31,11 +31,11 @@ Collections.sort(list, (a, b) -> a.compareToIgnoreCase(b));
 * 引数が１つであれば括弧`()`は不要、２つ以上であれば括弧を付けて記述
 * 処理が１行であれば中括弧`{}`は不要、２行以上であれば中括弧で囲って記述
 
-    ```java
+```java
 sample.doSomething(str -> {
         // Do Something
 });
-    ```
+```
 
 * `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
 
