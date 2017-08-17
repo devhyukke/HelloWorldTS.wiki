@@ -46,6 +46,22 @@ GitHub の README や Wiki のオリジナルのテンプレートは以下の�
 
 ```
 
+#### Issues
+
+##### Label
+
+標準で用意されたラベルの意味
+
+|ラベル|意味|
+|----|----|
+|help wanted|助けを求める|
+|bug|バグ|
+|duplicate|すでに内容の重複したIssueが存在する|
+|enhancement|機能強化|
+|invalid|間違い、勘違い、実現不可。対応しない内容を書いてクローズ|
+|question|疑問がある|
+|wontfix|対応しないバグ等がある。対応しない理由を書いてクローズ|
+
 ## Reference
 
 * [git-flow chartsheet](http://danielkummer.github.io/git-flow-cheatsheet/index.ja_JP.html)
