@@ -189,6 +189,15 @@ Optional.ofNullable(sample.getName())
         ifPresent(name -> System.out.println(name));
 ```
 
+`#map`を使用して変換することも可能。
+
+```java
+// Java8
+String sampleName = Optional.ofNullable(sample.getSampleType())
+        map(type -> type.getName())
+        orElse(null);
+```
+
 ### Java Time
 
 新設された API で日付を処理する。  
@@ -250,9 +259,9 @@ Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
 
 * `ZoneId`を指定せずに変換しようとすると例外が発生
 
-    ```java
+```java
 Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDate from TemporalAccessor: 2016-04-24T07:24:39.014Z of type java.time.Instant
-    ```
+```
 
 ##### 新設された日付同士の相互変換
 
