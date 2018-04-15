@@ -14,11 +14,9 @@ Seleniumは、クロスブラウザ、クロスプラットフォームのUTテ�
 1. Windowsのコマンドプロンプトから、作成したフォルダに移動
 1. Javaコマンドを実行して、サーバを起動  
 Webドライバのオプションを指定しないと、テストプログラム側で実行時にドライバのパスが把握できないためにエラーになる
-
     ```
-> java -jar selenium-server-standalone-2.45.0.jar -Dwebdriver.chrome.driver=chromedriver.exe -Dwebdriver.ie.driver=IEDriverServer.exe
+    > java -jar selenium-server-standalone-2.45.0.jar -Dwebdriver.chrome.driver=chromedriver.exe -Dwebdriver.ie.driver=IEDriverServer.exe
     ```
-
 1. サーバを停止する場合は、`Ctrl + C`を押下
 
 ### テストプログラム
