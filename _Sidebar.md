@@ -1,6 +1,6 @@
 [[ホーム|Home]]
 
-#### Tools
+#### Tools / Services
 * [[Git|Git]]
 * [[Selenium|Selenium]]
 * [[Prott|Prott]]
@@ -11,12 +11,12 @@
 * [[Java SE 8|JavaSE8]]
 * [[JavaScript|JavaScript]]
 
-### Database
+### Databases
 * [[Oracle|Oracle]]
 * [[MySQL|MySQL]]
 * [[MongoDB|MongoDB]]
 
-### Framework
+### Frameworks
 #### Spring Framework
 * [[Spring Web MVC|SpringWebMVC]]
 * [[Spring Data JPA|SpringDataJPA]]
