@@ -50,5 +50,5 @@
 * [GitHub「完璧なプルリクの書き方を教えるぜ」](http://qiita.com/umanoda/items/93aec41213f8e3ce14c8)
 * [GitHub 絵文字一覧](http://qiita.com/koukun/items/ae673f2bae8f1525b6af)
 * [Git GUI クライアントについて](https://qiita.com/makua/items/99da59d3ef174787dc9a)
-** [Sourcetree - ATLASSIAN](https://ja.atlassian.com/software/sourcetree)
-** [Fork](https://git-fork.com)
+    * [Sourcetree - ATLASSIAN](https://ja.atlassian.com/software/sourcetree)
+    * [Fork](https://git-fork.com)
