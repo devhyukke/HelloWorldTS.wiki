@@ -1,5 +1,8 @@
 [[ホーム|Home]]
 
+* [[コマンド|Command]]
+* [[メモ|Notes]]
+
 #### Tools / Services
 * [[Git|Git]]
 * [[Selenium|Selenium]]
@@ -17,6 +20,12 @@
 * [[MongoDB|MongoDB]]
 
 ### Frameworks
+#### Test
+* [[TestNG|testNG]]
+
+#### Databases
+* [[MyBatis|myBatis]]
+
 #### Spring Framework
 * [[Spring Web MVC|SpringWebMVC]]
 * [[Spring Data JPA|SpringDataJPA]]
@@ -31,7 +40,5 @@
 * [[jQuery]]
 * [[Bootstrap]]
 * [[React.js|ReactJs]]
-
-### Others
-* [[コマンド|Command]]
-* [[メモ|Notes]]
+* [[Knockout JS|knockoutJs]]
+* [[Lodash|lodash]]
