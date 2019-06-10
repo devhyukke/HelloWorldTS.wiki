@@ -2,16 +2,11 @@
 
 ## Description
 
-Java SE のバージョン 8 の新機能。  
-
-## Usage
-
 ### Lambda
 
-#### Lambda Statement - ラムダ式
-
-メソッド引数に処理をそのまま渡す、JavaScript のような記述ができる。  
-コレクションのソート処理の例。  
+#### ラムダ式
+* 引数が１つであれば括弧`()`は不要、２つ以上であれば括弧を付けて記述
+* 処理が１行であれば中括弧`{}`は不要、２行以上であれば中括弧で囲って記述
 
 ```java
 // Java7 before
@@ -28,8 +23,7 @@ Collections.sort(list, new Comparator<String>() {
 Collections.sort(list, (a, b) -> a.compareToIgnoreCase(b));
 ```
 
-* 引数が１つであれば括弧`()`は不要、２つ以上であれば括弧を付けて記述
-* 処理が１行であれば中括弧`{}`は不要、２行以上であれば中括弧で囲って記述
+* `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
 
 ```java
 sample.doSomething(str -> {
@@ -37,11 +31,10 @@ sample.doSomething(str -> {
 });
 ```
 
-* `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
-
-#### Method Reference - メソッド参照
-
-ラムダ式にクラスや変数のメソッド名をそのまま指定した記述ができる。  
+#### メソッド参照
+* ラムダ式の引数をそのままメソッドの引数に渡したり、その引数のメソッドをそのまま呼び出したりする場合に置き換えることができる
+* 変数のメソッドに引数を指定する場合は、変数名とメソッド名を`::`で連結して指定
+* 引数のメソッドを呼び出す場合は、クラス名とメソッド名を`::`で連結して指定
 
 ```java
 // e -> System.out.println(e)
@@ -52,15 +45,9 @@ Collections.sort(list, String::compareToIgnoreCase);
 names.stream().map(Person::new);
 ```
 
-* ラムダ式の引数をそのままメソッドの引数に渡したり、その引数のメソッドをそのまま呼び出したりする場合に置き換えることができる
-* 変数のメソッドに引数を指定する場合は、変数名とメソッド名を`::`で連結して指定
-* 引数のメソッドを呼び出す場合は、クラス名とメソッド名を`::`で連結して指定
+#### コード例
 
-#### Example
-
-##### forEach - 繰り返し処理
-
-`#forEach(Consumer<T>)`
+##### forEach
 
 ```java
 List<String> languages = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
@@ -82,9 +69,6 @@ languages.forEach(sample::doSomething);
 
 ### Stream
 
-データ集合に対する処理を流れるように記述できる。  
-コレクションの件数カウント処理を例。  
-
 ```java
 // Java7 before
 List<String> list = Arrays.asList("C", "C++", "Java", "Scala", "Ruby");
@@ -103,25 +87,23 @@ long count = list.stream()
         .sum();
 ```
 
-* 以下のようなパートで操作される   
-    1. ストリーム生成
-        * コレクションからストリームを作成
-        * `#stream()`
-    1. 中間操作
-        * 連鎖的にストリームを取得
-        * `#filter()`
-    1. 終端操作
-        * 最終的な結果を取得
-        * `#sum()`
-        * 終端操作が実行されて、はじめて中間操作も評価される
+1. ストリーム生成
+    * コレクションからストリームを作成
+    * `#stream()`
+1. 中間操作
+    * 連鎖的にストリームを取得
+    * `#filter()`
+1. 終端操作
+    * 最終的な結果を取得
+    * `#sum()`
+    * 終端操作が実行されて、はじめて中間操作も評価される
 
-#### Example
+#### コード例
 
 ##### map - 型変換
 
-`#map(Function<T,R>)`  
-
 ```java
+// #map(Function<T,R>)
 // Sample -> SampleCsv
 List<Sample> samples = this.repository.findAllByIds(ids);
 List<SampleCsv> csvDatas = samples.stream()
@@ -131,19 +113,17 @@ List<SampleCsv> csvDatas = samples.stream()
 
 ##### filter - 絞り込み
 
-`#filter(Predicate<T>)`  
-
 ```java
+// #filter(Predicate<T>)
 dto.getAnotherSample.stream()
 		.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
 		.forEach(another -> repository.save(another));
 ```
 
-##### find* - 検索
-
-`#findFirst()` 最初の１つ実行  
+##### find~ - 検索
 
 ```java
+// #findFirst() 最初の１つ実行
 List<Sample> samples = this.repository.findBySampleName(sampleName);
 samples.stream()
 		.filter(sample -> SampleType.TYPE_A == sample.getSampleType())
@@ -153,20 +133,17 @@ samples.stream()
 
 ##### *Match - 合致するかどうか
 
-`#anyMatch(Predicate)` どれか１つに合致するかどうか  
-
 ```java
+// #anyMatch(Predicate) どれか１つに合致するかどうか
 String name = "Sample Name";
 if (samples.stream()
-			.filter(sample -> StringUtils.isNotEmpty(sample.getSampleName()))
-			.anyMatch(sample -> sample.getSampleName().equals(name))) {
-		// Do something...
+		.filter(sample -> StringUtils.isNotEmpty(sample.getSampleName()))
+		.anyMatch(sample -> sample.getSampleName().equals(name))) {
+	// Do something...
 }
 ```
 
 ### Optional
-
-`null`かもしれない値を表現する。  
 
 ```java
 // Java7 before
@@ -189,8 +166,6 @@ Optional.ofNullable(sample.getName())
         ifPresent(name -> System.out.println(name));
 ```
 
-`#map`を使用して変換することも可能。
-
 ```java
 // Java8
 String sampleName = Optional.ofNullable(sample.getSampleType())
@@ -199,9 +174,6 @@ String sampleName = Optional.ofNullable(sample.getSampleType())
 ```
 
 ### Java Time
-
-新設された API で日付を処理する。  
-従来の日付との互換が面倒だが、日付の計算がしやすい。  
 
 ```java
 LocalDate lastYearsDay = LocalDate.now()
@@ -222,11 +194,9 @@ LocalDate lastYearsDay = LocalDate.now()
 * `java.time.ZoneId` タイムゾーン（Asia/Tokyoなど）を特定する ID
     * `ZoneId.systemDefault()`でシステムデフォルトのゾーンIDを取得
 
-#### Example
+#### コード例
 
 ##### 現在の日付を取得
-
-`#now()`  
 
 ```java
 LocalDate today = LocalDate.now();
@@ -234,12 +204,10 @@ LocalDate today = LocalDate.now();
 
 ##### 従来の日付との相互変換
 
-`#from(TemporalAccessor)`  
-`#ofInstance(TemporalAccessor)`  
-
 ```java
 Date src = Calendar.getInstance().getTime();
 
+// #from(TemporalAccessor)
 // java.util.Date -> java.time.LocalDate
 LocalDate dest1 = LocalDate.from(src.toInstant().atZone(ZoneId.systemDefault()));
 // java.util.Date -> java.time.LocalDateTime
@@ -265,9 +233,6 @@ Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDa
 
 ##### 新設された日付同士の相互変換
 
-`#atStartOfDay()` 時刻 0:00:00 を追加した`LocalDateTime`  
-`#toLocalDate()` `#toLocalTime()`  
-
 ```java
 // java.time.LocalDate -> java.time.LocalDateTime
 LocalDate src1 = LocalDate.now();
@@ -278,9 +243,6 @@ LocalDate dest2 = src2.toLocalDate();
 ```
 
 ##### フォーマットされた文字列との相互変換
-
-`#format(String)`  
-`#parse(String, DateTimeFormatter)`  
 
 ```java
 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
@@ -295,10 +257,6 @@ LocalDate dest3 = LocalDate.parse(src2, formatter);
 ```
 
 ##### 日付の基本計算
-
-`#plus*(long)` 指定された値を加算  
-`#minus*(long)` 指定された値を減算  
-`#with*(long)` 指定された値で変更  
 
 ```java
 // java.time.LocalDate
