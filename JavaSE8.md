@@ -2,12 +2,9 @@
 
 ## Description
 
-### Lambda
+### 📝 Lambda
 
 #### ラムダ式
-* 引数が１つであれば括弧`()`は不要、２つ以上であれば括弧を付けて記述
-* 処理が１行であれば中括弧`{}`は不要、２行以上であれば中括弧で囲って記述
-
 ```java
 // Java7 before
 Collections.sort(list, new Comparator<String>() {
@@ -23,7 +20,8 @@ Collections.sort(list, new Comparator<String>() {
 Collections.sort(list, (a, b) -> a.compareToIgnoreCase(b));
 ```
 
-* `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
+* 引数が１つであれば括弧`()`は不要、２つ以上であれば括弧を付けて記述
+* 処理が１行であれば中括弧`{}`は不要、２行以上であれば中括弧で囲って記述
 
 ```java
 sample.doSomething(str -> {
@@ -31,10 +29,9 @@ sample.doSomething(str -> {
 });
 ```
 
+* `@FunctionalInterface`が付与された関数インタフェースがパラメータに定義されたメソッドに対して、ラムダ式を渡すことが可能
+
 #### メソッド参照
-* ラムダ式の引数をそのままメソッドの引数に渡したり、その引数のメソッドをそのまま呼び出したりする場合に置き換えることができる
-* 変数のメソッドに引数を指定する場合は、変数名とメソッド名を`::`で連結して指定
-* 引数のメソッドを呼び出す場合は、クラス名とメソッド名を`::`で連結して指定
 
 ```java
 // e -> System.out.println(e)
@@ -45,7 +42,9 @@ Collections.sort(list, String::compareToIgnoreCase);
 names.stream().map(Person::new);
 ```
 
-#### コード例
+* ラムダ式の引数をそのままメソッドの引数に渡したり、その引数のメソッドをそのまま呼び出したりする場合に置き換えることができる
+* 変数のメソッドに引数を指定する場合は、変数名とメソッド名を`::`で連結して指定
+* 引数のメソッドを呼び出す場合は、クラス名とメソッド名を`::`で連結して指定
 
 ##### forEach
 
@@ -67,7 +66,7 @@ languages.forEach(language -> sample.doSomething(language));
 languages.forEach(sample::doSomething);
 ```
 
-### Stream
+### 📝 Stream API
 
 ```java
 // Java7 before
@@ -98,12 +97,9 @@ long count = list.stream()
     * `#sum()`
     * 終端操作が実行されて、はじめて中間操作も評価される
 
-#### コード例
-
-##### map - 型変換
+#### map(Function<T,R>) - 型変換
 
 ```java
-// #map(Function<T,R>)
 // Sample -> SampleCsv
 List<Sample> samples = this.repository.findAllByIds(ids);
 List<SampleCsv> csvDatas = samples.stream()
@@ -111,19 +107,17 @@ List<SampleCsv> csvDatas = samples.stream()
 		.collect(Collectors.toList());
 ```
 
-##### filter - 絞り込み
+#### filter(Predicate<T>) - 絞り込み
 
 ```java
-// #filter(Predicate<T>)
 dto.getAnotherSample.stream()
 		.filter(another -> StringUtils.isNotEmpty(another.getSampleName()))
 		.forEach(another -> repository.save(another));
 ```
 
-##### find~ - 検索
+#### find~() - 検索
 
 ```java
-// #findFirst() 最初の１つ実行
 List<Sample> samples = this.repository.findBySampleName(sampleName);
 samples.stream()
 		.filter(sample -> SampleType.TYPE_A == sample.getSampleType())
@@ -131,10 +125,9 @@ samples.stream()
 		.ifPresent(sample -> registerHistory(sample));
 ```
 
-##### *Match - 合致するかどうか
+#### *Match(Predicate) - 合致するかどうか
 
 ```java
-// #anyMatch(Predicate) どれか１つに合致するかどうか
 String name = "Sample Name";
 if (samples.stream()
 		.filter(sample -> StringUtils.isNotEmpty(sample.getSampleName()))
@@ -143,7 +136,7 @@ if (samples.stream()
 }
 ```
 
-### Optional
+### 📝 Optional
 
 ```java
 // Java7 before
@@ -173,7 +166,38 @@ String sampleName = Optional.ofNullable(sample.getSampleType())
         orElse(null);
 ```
 
-### Java Time
+### 📝 String
+
+#### StringJoiner
+
+```java
+StringJoiner ids = new StringJoiner(", ");
+ids.append("ID0001").append("ID0002").append("ID0003");
+System.out.println(ids.toString());
+```
+
+#### String
+
+```java
+String ids = String.join(", ", "ID0001", "ID0002", "ID0003")
+System.out.println(ids.toString());
+```
+
+```java
+// by collection
+List<String> ids = Arrays.asList("ID0001", "ID0002", "ID0003");
+String joinedIds = String.join(", ", ids)
+System.out.println(joinedIds.toString());
+
+// by array
+String[] ids = new String[] {"ID0001", "ID0002", "ID0003"};
+String joinedIds = String.join(", ", ids)
+System.out.println(joinedIds.toString());
+```
+
+* 内部的には `StringJoiner` を参照している
+
+### 📝 Java Time
 
 ```java
 LocalDate lastYearsDay = LocalDate.now()
@@ -194,15 +218,13 @@ LocalDate lastYearsDay = LocalDate.now()
 * `java.time.ZoneId` タイムゾーン（Asia/Tokyoなど）を特定する ID
     * `ZoneId.systemDefault()`でシステムデフォルトのゾーンIDを取得
 
-#### コード例
-
-##### 現在の日付を取得
+#### 現在の日付を取得
 
 ```java
 LocalDate today = LocalDate.now();
 ```
 
-##### 従来の日付との相互変換
+#### 従来の日付との相互変換
 
 ```java
 Date src = Calendar.getInstance().getTime();
@@ -225,13 +247,15 @@ Date dest1 = Date.from(src1.atStartOfDay(ZoneId.systemDefault()).toInstant());
 Date dest2 = Date.from(src2.atZone(ZoneId.systemDefault()).toInstant());
 ```
 
-* `ZoneId`を指定せずに変換しようとすると例外が発生
+#### 例外
 
 ```java
 Exception in thread "main" java.time.DateTimeException: Unable to obtain LocalDate from TemporalAccessor: 2016-04-24T07:24:39.014Z of type java.time.Instant
 ```
 
-##### 新設された日付同士の相互変換
+* `ZoneId`を指定せずに変換しようとすると例外が発生
+
+#### 新設された日付同士の相互変換
 
 ```java
 // java.time.LocalDate -> java.time.LocalDateTime
@@ -242,7 +266,7 @@ LocalDateTime src2 = LocalDateTime.now();
 LocalDate dest2 = src2.toLocalDate();
 ```
 
-##### フォーマットされた文字列との相互変換
+#### フォーマットされた文字列との相互変換
 
 ```java
 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy/MM/dd");
@@ -256,7 +280,7 @@ LocalDate dest2 = LocalDate.from(formatter.parse(src2));
 LocalDate dest3 = LocalDate.parse(src2, formatter);
 ```
 
-##### 日付の基本計算
+#### 日付の基本計算
 
 ```java
 // java.time.LocalDate
