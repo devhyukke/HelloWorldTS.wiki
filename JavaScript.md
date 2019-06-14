@@ -6,35 +6,29 @@
 
 #### Finding HTML Element
 
-##### Find by ID
+##### id で要素を取得
 
 ```javascript
 var element = document.getElementById('sample');
 ```
 
-* 引数に ID を指定
-
-##### Find by Tag name
+##### タグで要素を取得
 
 ```javascript
 var elements = document.getElementsByTagName('p');
 ```
 
-* 引数に要素名を指定
 * 複数の要素が取得される可能性がある
 
-##### Find by Class name
+##### class で要素を取得
 
 ```javascript
 var elements = document.getElementsByClassName('sample');
 ```
 
-* 引数に`class`名を指定
 * 複数の要素が取得される可能性がある
 
 ### Selectors
-
-任意のエレメントを DOM ツリーから選び出すための書式。  
 
 #### Basic
 
