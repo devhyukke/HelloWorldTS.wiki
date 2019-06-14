@@ -30,6 +30,59 @@ select company.company_id
         , company.updated_datetime desc
 ```
 
+#### パフォーマンス改善
+
+##### in を exists にする
+サブクエリの `in` や `=` に比べると `exists` の方が速い
+
+```sql
+-- Before
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.company_id in ( 
+           select company_id
+             from t_company_group group
+            where group.delete_flag = 0 )
+```
+
+```sql
+-- After
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.company_id exists ( 
+           select 1
+             from t_company_group group
+            where group.delete_flag = 0
+              and group.company_id = company.company_id )
+```
+
+##### exists を inner join にする
+`exists` 自体も遅く、 `inner join` の方が速い
+
+```sql
+-- Before
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.company_id exists ( 
+           select 1
+             from t_company_group group
+            where group.delete_flag = 0
+              and group.company_id = company.company_id )
+```
+
+```sql
+-- After
+select company.company_id
+  from t_company company
+ inner join t_company_group group
+         on group.delete_flag = 0
+        and group.company_id = company.company_id
+ where company.delete_flag 0
+```
+
 #### ソート
 * パフォーマンス劣化に影響する `order by` 
     1. インデックスがあたっていない
