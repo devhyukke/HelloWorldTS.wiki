@@ -2,7 +2,7 @@
 
 ## Description
 
-### Command / SQL
+### Command
 * `mysql -u root -pmanager` - ログイン
 * `show database` - DB確認
 * `show processlist` - プロセス確認 
@@ -11,6 +11,24 @@
 * `set sql_safe_updates = 1` キーを指定しないとエラーになる安全な更新
     * `set sql_safe_updates = 0` 設定を停止
     * `set sql_safe_updates = 1` 設定を起動
+
+### SQL
+
+書き方のサンプル
+```sql
+select company.company_id
+     , company.company_name
+  from t_company company
+ inner join m_company_type type
+         on type.delete_flag = 0
+        and type.company_type = company.company_type
+  left join t_company_detail detail
+         on detail.delete_flag = 0
+        and detail.company_id = company.company_id
+ where company.delete_flag = 0
+ order by company.company_id asc
+        , company.updated_datetime desc
+```
 
 #### ソート
 * パフォーマンス劣化に影響する `order by` 
