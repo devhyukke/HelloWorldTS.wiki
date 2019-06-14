@@ -129,3 +129,4 @@ select *
 ## Reference
 * [Explain 覚書](https://qiita.com/kzbandai/items/ea02727f4bb539fcedb5)
 * [漢のコンピューター道 - Using Filesort](http://nippondanji.blogspot.com/2009/03/using-filesort.html)
+* [EXISTS と SQL の高速化について](http://kkoudev.github.io/blog/2013/09/14/sql/)
