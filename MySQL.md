@@ -3,11 +3,11 @@
 ## Description
 
 ### Command / SQL
-* `mysql -u root -pmanager`: ログイン
-* `show database` DB確認
-* `show processlist` プロセス確認 
-    * `show full processlist` カラム `info` をすべて表示
-    * `select * from information_schema.processlist` DML 的な記述方法
+* `mysql -u root -pmanager` - ログイン
+* `show database` - DB確認
+* `show processlist` - プロセス確認 
+    * `show full processlist` - `info` をすべて表示
+    * `select * from information_schema.processlist` - DML 的な記述方法
 
 #### ソート
 * パフォーマンス劣化に影響する `order by` 
@@ -21,9 +21,15 @@ explain
 select * from any
 ```
 
-* `explain extended` `filtered` カラムを含んだ実行計画
+* `explain extended` - `filtered` カラムを含んだ実行計画
 * 結果 `type = ALL` インデックスが効かずフルスキャン
 * 結果 `rows` フェッチされる行数見積もり 適切にインデックスされていれば少なくなる
+
+### Function
+* `now()` - 現在日時
+* `current_date()` - 現在日付
+* `ifnull(expr1, expr2)` - `expr1` が `null` であれば `expr2`
+* `timediff(expr1, expr2)` - 日時 `expr1` と `expr2` の差分
 
 ### Effective SQL
 
