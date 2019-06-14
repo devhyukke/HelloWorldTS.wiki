@@ -83,6 +83,36 @@ select company.company_id
  where company.delete_flag 0
 ```
 
+##### not exists を left join ~ is null にする
+`not in` よりは `not exists` の方が速いが、それ自体も `not` しているため遅い  
+`left join` でキーを `is null` すると速くなる
+
+```sql
+-- Before
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.company_id not exists ( 
+           select 1
+             from t_company_group group
+            where group.delete_flag = 0
+              and current_date() between group.from_date and group.to_date
+              and group.company_id = company.company_id )
+```
+
+```sql
+-- After
+select company.company_id
+  from t_company company
+  left join ( 
+       select group.company_id
+         from t_company_group group
+        where group.delete_flag = 0
+          and current_date() between group.from_date and group.to_date ) group
+ where company.delete_flag 0
+   and group.company_id is null
+```
+
 #### ソート
 * パフォーマンス劣化に影響する `order by` 
     1. インデックスがあたっていない
