@@ -2,10 +2,6 @@
 
 ## Description
 
-プロトタイプベースのスクリプト言語。  
-
-## Usage
-
 ### HTML DOM Elements
 
 #### Finding HTML Element
@@ -126,3 +122,4 @@ var elements = document.querySelector('#sample1, .sample2, div');
 ## Reference
 
 * [Selectors - jQuery 日本語リファレンス](http://semooh.jp/jquery/api/selectors/)
+* [JSON.stringifyについて改めて調べる](https://qiita.com/qoAop/items/57d35a41ef9629351c3c)
