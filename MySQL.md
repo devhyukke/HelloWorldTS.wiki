@@ -8,6 +8,9 @@
 * `show processlist` - プロセス確認 
     * `show full processlist` - `info` をすべて表示
     * `select * from information_schema.processlist` - DML 的な記述方法
+* `set sql_safe_updates = 1` キーを指定しないとエラーになる安全な更新
+    * `set sql_safe_updates = 0` 設定を停止
+    * `set sql_safe_updates = 1` 設定を起動
 
 #### ソート
 * パフォーマンス劣化に影響する `order by` 
@@ -33,12 +36,12 @@ select * from any
 
 ### Effective SQL
 
-#### General log
+#### General ログ取得
 ```sql
 select * from mysql.general_log;
 ```
 
-#### Slow Query を探す
+#### Slow Query 検出
 ```sql
 select * 
   from information_schema.processlist 
