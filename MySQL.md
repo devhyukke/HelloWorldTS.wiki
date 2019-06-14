@@ -30,7 +30,7 @@ select company.company_id
         , company.updated_datetime desc
 ```
 
-#### パフォーマンス改善
+#### パフォーマンス・チューニング
 
 ##### in を exists にする
 サブクエリの `in` や `=` に比べると `exists` の方が速い
@@ -111,6 +111,32 @@ select company.company_id
           and current_date() between group.from_date and group.to_date ) group
  where company.delete_flag 0
    and group.company_id is null
+```
+
+##### or を union にする
+`or` だとインデックスが効かず遅いため `union` した方が速い  
+ソートが掛からない分 `union all` にできるとさらに速い
+
+```sql
+-- Before
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and (  company.company_name like 'Corp%'
+       or company.tel like '03%' )
+```
+
+```sql
+-- After
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.company_name like 'Corp%'
+ union
+select company.company_id
+  from t_company company
+ where company.delete_flag 0
+   and company.tel like '03%' )
 ```
 
 #### ソート
