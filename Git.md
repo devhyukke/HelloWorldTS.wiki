@@ -10,11 +10,13 @@
 * `git checkout [local] [remote]` リーモートブランチをローカルにチェックアウト
     * `git checkout any_feature origin/any_feature ` 
     * `git checkout -b any_feature origin/any_feature` ブランチ作成＆チェックアウトを併せて実行 `-b`
-* `git pull origin [remote]:[local]` リモートブランチをローカルにプル
-    * `git pull origin master:master` ローカルブランチを切り替えずにプル可能
-* `git rebase [branch]` 現在のブランチを対象にリベースする
+* `git pull origin [remote]:[local]` 指定したリモートブランチをローカルにプル
+    * `git pull origin master:master` ローカルブランチ現在地を切り替えずにプル可能
+* `git rebase [branch]` ブランチ現在地を対象ブランチにリベースする
     * `git rebase develop`
-    * `git rebase --onto [dest] [src] [target]` 対象を派生元から派ka生先へそのまま移動
+    * `git rebase --onto [dest] [src] [target]` 対象を派生元から派生先へそのまま移動
+* `git cherry-pick [commit id]` 指定したコミットをブランチ現在地に取り込む
+    * `git cherry-pick 1c748c18c6f9251dfab092d094fab6ea43b7deb4` ユニークなコミットIDを指定
 
 #### Branches
 ブランチ作成の目安として命名規則
