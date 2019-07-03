@@ -15,6 +15,7 @@
 * `git rebase [branch]` ブランチ現在地を対象ブランチにリベースする
     * `git rebase develop`
     * `git rebase --onto [dest] [src] [target]` 対象を派生元から派生先へそのまま移動
+        * `git rebase --onto release/1.3.0 develop feature/any_feature` GitFlow を跨いでリベースする場合は特に意識する
 * `git cherry-pick [commit id]` 指定したコミットをブランチ現在地に取り込む
     * `git cherry-pick 1c748c18c6f9251dfab092d094fab6ea43b7deb4` ユニークなコミットIDを指定
 
