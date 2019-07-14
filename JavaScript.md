@@ -2,17 +2,63 @@
 
 ## Description
 
+### EcmaScript 6
+
+#### スプレッド構文
+`...` を用いて配列やオブジェクトの要素を展開する
+
+```javascript
+const array = { "test", "test2", "test3" };
+const array2 = { "test4", "test5" };
+
+const spread = { ...array, ...array2 }
+```
+
+### EcmaScript 2017
+
+#### async / await
+```javascript
+async function () {
+  const response = await command.getData({ id: "test" });
+  if (response.isError()) {
+    throw new TypeError("Something error.");
+  }
+}
+```
+
+### 用語
+
+#### カリー化
+複数の引数を持つ関数を、単一引数の関数にして、残り引数と戻り値を取る関数を返すように組み替える
+
+```javascript
+const func = (arg, arg2, arg3) => {
+  // Do something
+};
+func("arg", "arg2", "arg3");
+
+const curriedFunc = (arg) => {
+  return (arg2) => {
+    return (arg3) => {
+      // Do something
+    };
+  };
+};
+curriedFunc("arg")("arg2")("arg3");
+```
+
+<details>
+  <summary>DOM 基本</summary>
+
 ### HTML DOM Elements
 
-#### Finding HTML Element
-
-##### id で要素を取得
+#### id で要素を取得
 
 ```javascript
 var element = document.getElementById('sample');
 ```
 
-##### タグで要素を取得
+#### タグで要素を取得
 
 ```javascript
 var elements = document.getElementsByTagName('p');
@@ -20,7 +66,7 @@ var elements = document.getElementsByTagName('p');
 
 * 複数の要素が取得される可能性がある
 
-##### class で要素を取得
+#### class で要素を取得
 
 ```javascript
 var elements = document.getElementsByClassName('sample');
@@ -30,9 +76,7 @@ var elements = document.getElementsByClassName('sample');
 
 ### Selectors
 
-#### Basic
-
-##### ID
+#### ID
 
 `#sample`
 
@@ -41,7 +85,7 @@ var elements = document.getElementsByClassName('sample');
 </div>
 ```
 
-##### Element
+#### Element
 
 `div` `p` `li` etc.
 
@@ -54,7 +98,7 @@ var elements = document.getElementsByClassName('sample');
 </div>
 ```
 
-##### Class
+#### Class
 
 `.sample`
 
@@ -63,9 +107,7 @@ var elements = document.getElementsByClassName('sample');
 </div>
 ```
 
-##### Wild Card
-
-`*`
+#### Wild Card
 
 ```javascript
 // sample で始まる class の要素をすべて取得
@@ -79,9 +121,9 @@ var elements = document.querySelector('.sample*');
 <div class="sample2"></div>
 ```
 
-##### Multiple selectors
+#### Multiple selectors
 
-###### AND
+##### AND
 
 `selector1 selector2 ... selectorN` 半角スペースで連結
 
@@ -95,7 +137,7 @@ var elements = document.querySelector('div #sample1 .sample2');
 </div>
 ```
 
-###### OR
+##### OR
 
 `selector1, selector2, ..., selectorN` カンマで連結
 
@@ -113,7 +155,11 @@ var elements = document.querySelector('#sample1, .sample2, div');
 </div>
 ```
 
+</details>
+
 ## Reference
 
+* [イマドキのJavaScriptの書き方2018](https://qiita.com/shibukawa/items/19ab5c381bbb2e09d0d9)
+* [JS スプレッド演算子を理解する - Qiita](https://qiita.com/akisx/items/682a4283c13fe336c547)
 * [Selectors - jQuery 日本語リファレンス](http://semooh.jp/jquery/api/selectors/)
 * [JSON.stringifyについて改めて調べる](https://qiita.com/qoAop/items/57d35a41ef9629351c3c)
