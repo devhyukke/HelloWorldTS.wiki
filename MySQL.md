@@ -19,12 +19,12 @@
 select company.company_id
      , company.company_name
   from t_company company
- inner join m_company_type type
-         on type.delete_flag = 0
-        and type.company_type = company.company_type
-  left join t_company_detail detail
-         on detail.delete_flag = 0
-        and detail.company_id = company.company_id
+       inner join m_company_type type
+               on type.delete_flag = 0
+              and type.company_type = company.company_type
+        left join t_company_detail detail
+               on detail.delete_flag = 0
+              and detail.company_id = company.company_id
  where company.delete_flag = 0
  order by company.company_id asc
         , company.updated_datetime desc
@@ -41,9 +41,10 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id in ( 
-           select company_id
-             from t_company_group group
-            where group.delete_flag = 0 )
+                        select company_id
+                          from t_company_group group
+                         where group.delete_flag = 0 
+                               )
 ```
 
 ```sql
@@ -52,10 +53,11 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id exists ( 
-           select 1
-             from t_company_group group
-            where group.delete_flag = 0
-              and group.company_id = company.company_id )
+                            select 1
+                              from t_company_group group
+                             where group.delete_flag = 0
+                               and group.company_id = company.company_id 
+                                   )
 ```
 
 ##### exists を inner join にする
@@ -67,19 +69,20 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id exists ( 
-           select 1
-             from t_company_group group
-            where group.delete_flag = 0
-              and group.company_id = company.company_id )
+                            select 1
+                              from t_company_group group
+                             where group.delete_flag = 0
+                               and group.company_id = company.company_id
+                                   )
 ```
 
 ```sql
 -- After
 select company.company_id
   from t_company company
- inner join t_company_group group
-         on group.delete_flag = 0
-        and group.company_id = company.company_id
+       inner join t_company_group group
+               on group.delete_flag = 0
+              and group.company_id = company.company_id
  where company.delete_flag 0
 ```
 
@@ -93,22 +96,23 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id not exists ( 
-           select 1
-             from t_company_group group
-            where group.delete_flag = 0
-              and current_date() between group.from_date and group.to_date
-              and group.company_id = company.company_id )
+                                select 1
+                                  from t_company_group group
+                                 where group.delete_flag = 0
+                                   and current_date() between group.from_date and group.to_date
+                                   and group.company_id = company.company_id
+                                       )
 ```
 
 ```sql
 -- After
 select company.company_id
   from t_company company
-  left join ( 
-       select group.company_id
-         from t_company_group group
-        where group.delete_flag = 0
-          and current_date() between group.from_date and group.to_date ) group
+        left join ( 
+             select group.company_id
+               from t_company_group group
+              where group.delete_flag = 0
+                and current_date() between group.from_date and group.to_date ) group
  where company.delete_flag 0
    and group.company_id is null
 ```
@@ -136,7 +140,7 @@ select company.company_id
 select company.company_id
   from t_company company
  where company.delete_flag 0
-   and company.tel like '03%' )
+   and company.tel like '03%'
 ```
 
 #### ソート
