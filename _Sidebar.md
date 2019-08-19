@@ -4,7 +4,7 @@
 * [[メモ|Notes]]
 
 #### Tools / Services
-* [[Git / GitHub|Git]]
+* [[Git]]
 * [[Selenium|Selenium]]
 * [[Prott|Prott]]
 
