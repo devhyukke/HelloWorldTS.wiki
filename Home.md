@@ -24,6 +24,17 @@
 |question|疑問がある|
 |wontfix|対応しないバグ等がある。対応しない理由を書いてクローズ|
 
+#### Pull Requests
+Git Commit でも利用できそうな自分自身なりの絵文字とその意味
+
+|Emoji|記述|意味|
+|----|----|----|
+|:beetle:|`:beetle:`|バグを修正|
+|:sparkles:|`:sparkles:`|新機能を追加|
+|:recycle:|`:recycle:`|リファクタリングを実施|
+|:art:|`:art:`|デザイン UI/UX を修正|
+|:green_heart:|`:green_heart:`|テストコードを修正|
+
 ### My Template for README and Wiki
 GitHub の README や Wiki のオリジナルのテンプレートは以下の通り。
 
