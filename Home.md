@@ -29,11 +29,14 @@ Git Commit でも利用できそうな自分自身なりの絵文字とその意
 
 |Emoji|記述|意味|
 |----|----|----|
-|:beetle:|`:beetle:`|バグを修正|
-|:sparkles:|`:sparkles:`|新機能を追加|
-|:recycle:|`:recycle:`|リファクタリングを実施|
-|:art:|`:art:`|デザイン UI/UX を修正|
-|:green_heart:|`:green_heart:`|テストコードを修正|
+| 🐞 |`:beetle:`|バグを修正|
+| ✨ |`:sparkles:`|新機能を追加|
+| ♻️ |`:recycle:`|リファクタリングを実施|
+| 🔨 |`:hammer:`|(バグによらない)コードを修正|
+| 🎨 |`:art:`|デザイン UI/UX を修正|
+| 💚 |`:green_heart:`|テストコードを修正|
+| 🛠 |`:hammer_and_wrench:`|設定を変更|
+| 🚧 |`:construction:`|Work In Progress 作業中|
 
 ### My Template for README and Wiki
 GitHub の README や Wiki のオリジナルのテンプレートは以下の通り。
