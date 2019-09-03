@@ -32,7 +32,7 @@ select company.company_id
 
 #### パフォーマンス・チューニング
 
-##### in を exists にする
+##### 1. in を exists にする
 サブクエリの `in` や `=` に比べると `exists` の方が速い
 
 ```sql
@@ -60,7 +60,7 @@ select company.company_id
                                    )
 ```
 
-##### exists を inner join にする
+##### 2. exists を inner join にする
 `exists` 自体も遅く、 `inner join` の方が速い
 
 ```sql
@@ -86,7 +86,7 @@ select company.company_id
  where company.delete_flag 0
 ```
 
-##### not exists を left join ~ is null にする
+##### 3. not exists を left join ~ is null にする
 `not in` よりは `not exists` の方が速いが、それ自体も `not` しているため遅い  
 `left join` でキーを `is null` すると速くなる
 
@@ -117,7 +117,7 @@ select company.company_id
    and group.company_id is null
 ```
 
-##### or を union にする
+##### 4. or を union にする
 `or` だとインデックスが効かず遅いため `union` した方が速い  
 ソートが掛からない分 `union all` にできるとさらに速い
 
