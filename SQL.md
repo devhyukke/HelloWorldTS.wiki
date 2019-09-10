@@ -132,3 +132,6 @@ select company.company_id
  where company.delete_flag 0
    and company.tel like '03%'
 ```
+
+## Reference
+* [EXISTS と SQL の高速化について](http://kkoudev.github.io/blog/2013/09/14/sql/)
