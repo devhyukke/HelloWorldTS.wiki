@@ -3,8 +3,10 @@
 ## Description
 
 ### DML
-
 書き方のサンプル
+
+#### select
+
 ```sql
 select company.company_id
      , company.company_name
@@ -18,6 +20,69 @@ select company.company_id
  where company.delete_flag = 0
  order by company.company_id asc
         , company.updated_datetime desc
+```
+
+#### insert
+```sql
+insert into t_company (
+            company_id
+          , company_name
+          , registered_datetime
+          , registered_user
+          , updated_datetime
+          , updated_user
+          , delete_flag
+       ) values (
+            'COM01'
+          , 'Test Company'
+          , '2019-09-10 12:00:00.0'
+          , 'MANUAL'
+          , '2019-09-10 12:00:00.0'
+          , 'MANUAL'
+          , 0
+       )
+;
+```
+
+##### insert ... select
+```sql
+insert into t_company
+       select company_id
+            , company_name
+            , registered_datetime
+            , registered_user
+            , updated_datetime
+            , updated_user
+            , delete_flag
+         from t_bk_company
+        where company_id = 'COM01'
+;
+```
+
+#### update
+
+##### 単一テーブル
+```sql
+update m_staff
+   set to_date = '2019-09-10'
+     , registered_user = 'MANUAL'
+ where delete_flag = 0
+   and staff_id = 'TEST01'
+   and current_date() between from_date and to_date
+;
+```
+
+##### 複数テーブル
+```sql
+update m_staff staff
+     , m_staff_role role
+   set staff.to_date = '2019-09-10'
+     , staff.registered_user = 'MANUAL'
+ where staff.delete_flag = 0
+   and staff.staff_id = role.staff_id
+   and staff.staff_id = 'TEST01'
+   and current_date() between staff.from_date and staff.to_date
+;
 ```
 
 #### パフォーマンス・チューニング
