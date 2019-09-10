@@ -1,9 +1,9 @@
 # SQL
 
 ## Description
+標準の書き方のサンプル
 
 ### DML
-書き方のサンプル
 
 #### select
 
