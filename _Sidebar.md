@@ -17,6 +17,7 @@
 * [[Java SE 11|javaSE11]]
 * [[Java SE 12|javaSE12]]
 * [[JavaScript|JavaScript]]
+* [[SQL]]
 
 ### Databases
 * [[Oracle|Oracle]]
