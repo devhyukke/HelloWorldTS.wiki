@@ -25,22 +25,22 @@ select company.company_id
 #### insert
 ```sql
 insert into t_company (
-            company_id
-          , company_name
-          , registered_datetime
-          , registered_user
-          , updated_datetime
-          , updated_user
-          , delete_flag
-       ) values (
-            'COM01'
-          , 'Test Company'
-          , '2019-09-10 12:00:00.0'
-          , 'MANUAL'
-          , '2019-09-10 12:00:00.0'
-          , 'MANUAL'
-          , 0
-       )
+                      company_id
+                    , company_name
+                    , registered_datetime
+                    , registered_user
+                    , updated_datetime
+                    , updated_user
+                    , delete_flag
+          ) values (
+                      'COM01'
+                    , 'Test Company'
+                    , '2019-09-10 12:00:00.0'
+                    , 'MANUAL'
+                    , '2019-09-10 12:00:00.0'
+                    , 'MANUAL'
+                    , 0
+          )
 ;
 ```
 
