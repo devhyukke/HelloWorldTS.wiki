@@ -72,3 +72,4 @@ GitHub の README や Wiki のオリジナルのテンプレートは以下の�
 * [はてなで使えるMarkdown記法まとめ - 開発メモ](http://seeku.hateblo.jp/entry/2013/05/24/080851)
 * [わかりやすい README 駆動開発](http://qiita.com/b4b4r07/items/c80d53db9a0fd59086ec)
 * [わかりやすいREADME.mdを書く](http://deeeet.com/writing/2014/07/31/readme/)
+* [Google's Engineering Practices documentation 日本語翻訳](https://shuuji3.github.io/eng-practices/review/)
