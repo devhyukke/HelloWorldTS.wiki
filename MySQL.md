@@ -61,3 +61,4 @@ select *
 ## Reference
 * [Explain 覚書](https://qiita.com/kzbandai/items/ea02727f4bb539fcedb5)
 * [漢のコンピューター道 - Using Filesort](http://nippondanji.blogspot.com/2009/03/using-filesort.html)
+* [SELECT文の評価順序の話](https://qiita.com/suzukito/items/edcd00e680186f2930a8)
