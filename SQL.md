@@ -24,23 +24,24 @@ select company.company_id
 
 #### insert
 ```sql
-insert into t_company (
-                      company_id
-                    , company_name
-                    , registered_datetime
-                    , registered_user
-                    , updated_datetime
-                    , updated_user
-                    , delete_flag
-          ) values (
-                      'COM01'
-                    , 'Test Company'
-                    , '2019-09-10 12:00:00.0'
-                    , 'MANUAL'
-                    , '2019-09-10 12:00:00.0'
-                    , 'MANUAL'
-                    , 0
-          )
+insert 
+  into t_company (
+                 company_id
+               , company_name
+               , registered_datetime
+               , registered_user
+               , updated_datetime
+               , updated_user
+               , delete_flag
+       ) values (
+                 'COM01'
+               , 'Test Company'
+               , '2019-09-10 12:00:00.0'
+               , 'MANUAL'
+               , '2019-09-10 12:00:00.0'
+               , 'MANUAL'
+               , 0
+       )
 ;
 ```
 
@@ -96,10 +97,10 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id in ( 
-                        select company_id
-                          from t_company_group group
-                         where group.delete_flag = 0 
-                               )
+       select company_id
+         from t_company_group group
+        where group.delete_flag = 0 
+       )
 ```
 
 ```sql
@@ -108,11 +109,11 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id exists ( 
-                            select 1
-                              from t_company_group group
-                             where group.delete_flag = 0
-                               and group.company_id = company.company_id 
-                                   )
+       select 1
+         from t_company_group group
+        where group.delete_flag = 0
+          and group.company_id = company.company_id 
+       )
 ```
 
 ##### 2. exists を inner join にする
@@ -124,11 +125,11 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id exists ( 
-                            select 1
-                              from t_company_group group
-                             where group.delete_flag = 0
-                               and group.company_id = company.company_id
-                                   )
+       select 1
+         from t_company_group group
+        where group.delete_flag = 0
+          and group.company_id = company.company_id
+       )
 ```
 
 ```sql
@@ -151,23 +152,24 @@ select company.company_id
   from t_company company
  where company.delete_flag 0
    and company.company_id not exists ( 
-                                select 1
-                                  from t_company_group group
-                                 where group.delete_flag = 0
-                                   and current_date() between group.from_date and group.to_date
-                                   and group.company_id = company.company_id
-                                       )
+       select 1
+         from t_company_group group
+        where group.delete_flag = 0
+          and current_date() between group.from_date and group.to_date
+          and group.company_id = company.company_id
+       )
 ```
 
 ```sql
 -- After
 select company.company_id
   from t_company company
-        left join ( 
+        left join (
              select group.company_id
                from t_company_group group
               where group.delete_flag = 0
-                and current_date() between group.from_date and group.to_date ) group
+                and current_date() between group.from_date and group.to_date
+             ) group
  where company.delete_flag 0
    and group.company_id is null
 ```
