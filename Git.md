@@ -51,6 +51,7 @@
 * `git show [name]` タグの情報を表示
 * `git tag [name]` タグを作成
     * 現在のブランチの最新に対してタグ付け
+    * `git tag -a [name] -m 'any comments'` コメント付きでタグを作成
 * `git tag -d [name]` タグを削除
 
 ### Local Rules
