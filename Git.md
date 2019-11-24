@@ -3,9 +3,12 @@
 ## Description
 
 ### Command
+使用したことのあるコマンド
+
+#### Branch
 * `git branch` ブランチを確認
     * `git branch -r` リモートブランチを確認 `-r`
-* `git checkout [local] [remote]` リーモートブランチをローカルにチェックアウト
+* `git checkout [local] [remote]` リモートブランチをローカルにチェックアウト
     * `git checkout any_feature origin/any_feature ` 
     * `git checkout -b any_feature origin/any_feature` ブランチ作成＆チェックアウトを併せて実行 `-b`
 * `git pull origin [remote]:[local]` 指定したリモートブランチをローカルにプル
@@ -14,10 +17,20 @@
     * `git rebase develop`
     * `git rebase --onto [dest] [src] [target]` 対象を派生元から派生先へそのまま移動
         * `git rebase --onto release/1.3.0 develop feature/any_feature` GitFlow を跨いでリベースする場合は特に意識する
+
+#### Commit
 * `git cherry-pick [commit id]` 指定したコミットをブランチ現在地に取り込む
     * `git cherry-pick 1c748c18c6f9251dfab092d094fab6ea43b7deb4` ユニークなコミットIDを指定
 
-### Branches
+#### Tag
+`git tag` タグを一覧表示
+
+* `git show [name]` タグの情報を表示
+* `git tag [name]` タグを作成
+    * 現在のブランチの最新に対してタグ付け
+* `git tag -d [name]` タグを削除
+
+### Local Rules
 ブランチ作成の目安として命名規則
 
 |prefix|意図|
