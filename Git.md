@@ -36,7 +36,14 @@
 * `git push origin [branch]` 対象のブランチをプッシュする
     * `git push origin HEAD` ブランチ名を省略可能
 
-##### e) Rebase
+##### e) Fetch
+`git fetch` リモートリポジトリの最新履歴をローカルリポジトリに取得
+
+* `git fetch origin` デフォルトのリポジトリにあるブランチすべてを取得
+* `git fetch --prune` リモートに存在しなくなったブランチすべてローカルから削除
+* `git fetch --prune-tags` リモートに存在しなくなったタグすべてローカルから削除
+
+##### f) Rebase
 `git rebase [branch]` ブランチ現在地を対象ブランチにリベースする
 
 * `git rebase develop`
