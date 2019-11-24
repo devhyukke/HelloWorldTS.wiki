@@ -21,9 +21,11 @@
 * `git checkout -b any_feature origin/any_feature` ブランチ作成＆チェックアウトを併せて実行 `-b`
 
 ##### c) Pull
-`git pull origin [remote]:[local]` 指定したリモートブランチをローカルにプル
+`git pull` リモートブランチからローカルブランチにプル
 
+* `git pull origin [remote]:[local]` 指定したリモートブランチをローカルにプル
 * `git pull origin master:master` ローカルブランチ現在地を切り替えずにプル可能
+    * `origin` は、デフォルトのリポジトリの場所の別名
 
 ##### d) Push
 `git push` リモートブランチにローカルブランチをプッシュ
@@ -32,6 +34,7 @@
 * `git push [remote repository] [local branch]:[remote branch]` リモートリポジトリのブランチにローカルブランチをプッシュ
 * `git push [remote repository] [branch]` リモートとローカルの対象のブランチ名が同じ場合は省略可能
 * `git push origin [branch]` 対象のブランチをプッシュする
+    * `git push origin HEAD` ブランチ名を省略可能
 
 ##### e) Rebase
 `git rebase [branch]` ブランチ現在地を対象ブランチにリベースする
