@@ -4,6 +4,35 @@
 
 ### ECMAScript6 (ECMAScript2015)
 
+#### クラス構文
+prototype ベースを、クラス形式の構文で記述できる。
+
+```javascript
+// prototype base
+var Person = function(name) {
+  this.name = name;
+};
+Person.prototype.sayHello = function() {
+  console.log("Hello, I'm " + this.getName());
+};
+Person.prototype.getName = function() {
+  return this.name;
+};
+
+// class base
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+  sayHello() {
+    console.log("Hello, I'm " + this.getName());   
+  }
+  getName() {
+    return this.name;
+  }
+}
+```
+
 #### 分割代入
 配列やオブジェクトの要素を、まとめて定義する各変数に分割して代入する。
 
@@ -183,6 +212,7 @@ var elements = document.querySelector('#sample1, .sample2, div');
 
 ## Reference
 
+* [ES2015(ES6) 入門](https://qiita.com/soarflat/items/b251caf9cb59b72beb9b)
 * [イマドキのJavaScriptの書き方2018](https://qiita.com/shibukawa/items/19ab5c381bbb2e09d0d9)
 * [JS スプレッド演算子を理解する - Qiita](https://qiita.com/akisx/items/682a4283c13fe336c547)
 * [Selectors - jQuery 日本語リファレンス](http://semooh.jp/jquery/api/selectors/)
