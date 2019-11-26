@@ -5,7 +5,7 @@
 ### ECMAScript6 (ECMAScript2015)
 
 #### 分割代入
-配列の要素を、まとめて定義する各変数に分割して代入する。
+配列やオブジェクトの要素を、まとめて定義する各変数に分割して代入する。
 
 ```javascript
 const array = [10, 20, 30];
@@ -15,6 +15,17 @@ const item2 = array[1];
 const item3 = array[2];
 
 const [ item1, item2, item3 ] = array; 
+```
+
+```javascript
+const user = {
+    id: "ID0001",
+    name: "Taro",
+    age: 28,
+    birthday: "1990/05/10"
+};
+
+const { id, name, age, birthday } = user;
 ```
 
 #### スプレッド構文
