@@ -2,10 +2,23 @@
 
 ## Description
 
-### EcmaScript 6
+### ECMAScript6 (ECMAScript2015)
+
+#### 分割代入
+配列の要素を、まとめて定義する各変数に分割して代入する。
+
+```javascript
+const array = [10, 20, 30];
+
+const item1 = array[0];
+const item2 = array[1];
+const item3 = array[2];
+
+const [ item1, item2, item3 ] = array; 
+```
 
 #### スプレッド構文
-`...` を用いて配列やオブジェクトの要素を展開する
+配列やオブジェクトの要素を展開する。
 
 ```javascript
 const array = { "test", "test2", "test3" };
@@ -14,7 +27,7 @@ const array2 = { "test4", "test5" };
 const spread = { ...array, ...array2 }
 ```
 
-### EcmaScript 2017
+### ECMAScript2017
 
 #### async / await
 ```javascript
@@ -29,7 +42,7 @@ async function () {
 ### 用語
 
 #### カリー化
-複数の引数を持つ関数を、単一引数の関数にして、残り引数と戻り値を取る関数を返すように組み替える
+複数の引数を持つ関数を、単一引数の関数にして、残り引数と戻り値を取る関数を返すように組み替える。
 
 ```javascript
 const func = (arg, arg2, arg3) => {
