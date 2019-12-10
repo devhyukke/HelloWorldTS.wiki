@@ -3,6 +3,20 @@
 ## Description
 標準の書き方のサンプル
 
+### DDL
+
+#### drop table
+```sql
+drop table t_company;
+```
+
+#### alter table
+```sql
+alter table t_company
+            drop column company_name
+          , drop column address;
+```
+
 ### DML
 
 #### select
