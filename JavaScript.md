@@ -2,6 +2,17 @@
 
 ## Description
 
+### 基本
+
+#### 二重否定の論理演算子
+値を `boolean` に変換
+```javascript
+var foo = !!"sample";
+
+// true
+console.log(foo);
+```
+
 ### ECMAScript6 (ECMAScript2015)
 
 #### クラス構文
